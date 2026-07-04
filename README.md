@@ -1,6 +1,6 @@
 # OneShot
 
-i was stuck in prompt engineering hell. you know the loop—write a prompt, get something close, tweak it, get closer, spend an hour just to get one decent output. burning credits the whole time.
+i was stuck in prompt engineering hell. you know the loop - write a prompt, get something close, tweak it, get closer, spend an hour just to get one decent output. burning credits the whole time.
 
 so i built oneshot. you tell it what you need. it gives you results. no prompt ballet. no regenerate spam. just describe what you want and move on with your life.
 
