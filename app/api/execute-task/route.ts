@@ -63,32 +63,32 @@ export async function POST(request: NextRequest) {
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
     // Create a prompt that guides Gemini to produce the right output
-    let prompt = `You are an expert AI assistant. The user has asked you to: "${goal}"
-
-Please provide a comprehensive, professional, and well-structured response.
+    let prompt = `TASK: ${goal}
 
 ${
   category
-    ? `The category for this task is: ${category}. Keep this context in mind while responding.`
+    ? `Category: ${category}`
     : ''
 }`;
 
     // Add clarifications if provided
     if (clarifications && clarifications.length > 0) {
-      prompt += `\n\nAdditional context from the user:\n`;
+      prompt += `\n\nContext provided by user:\n`;
       clarifications.forEach((c: { question: string; answer: string }) => {
         if (c.answer.trim()) {
-          prompt += `- ${c.question}\n  Answer: ${c.answer}\n`;
+          prompt += `• ${c.question}: ${c.answer}\n`;
         }
       });
     }
 
-    prompt += `\n\nMake sure your response is:
-- Clear and well-organized
-- Actionable and practical
-- High quality and professional
-- Properly formatted (use markdown if appropriate)
-- Complete and thorough`;
+    prompt += `\n\nIMPORTANT INSTRUCTIONS:
+1. Answer ONLY what was explicitly asked - nothing more
+2. Do NOT add examples, elaboration, or background info unless specifically requested
+3. Use bullet points or structured format to keep response tight
+4. Be concise and direct
+5. Skip theoretical explanations, use practical points only
+6. No fluff, no extras - just the answer`;
+
 
     const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
       method: 'POST',
