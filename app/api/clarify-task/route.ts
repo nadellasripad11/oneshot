@@ -38,7 +38,7 @@ Return ONLY the questions, nothing else. One question per line.`;
         'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: 'grok-beta',
+        model: 'grok',
         messages: [
           {
             role: 'user',
