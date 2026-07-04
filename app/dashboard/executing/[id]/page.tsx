@@ -66,7 +66,10 @@ interface TaskResult {
   category: string;
   result: string;
   timestamp: string;
+  clarifications?: Array<{ question: string; answer: string }>;
 }
+
+type ConfidenceLevel = 'High' | 'Medium' | 'Low';
 
 export default function ExecutingPage() {
   const [currentSteps, setCurrentSteps] = useState(steps);
@@ -164,6 +167,32 @@ export default function ExecutingPage() {
 
     return () => intervals.forEach((interval) => clearTimeout(interval));
   }, []);
+
+  const getConfidenceLevel = (): ConfidenceLevel => {
+    if (!taskResult) return 'Low';
+
+    const goalLength = taskResult.goal?.length || 0;
+    const hasClarifications = taskResult.clarifications && taskResult.clarifications.length > 0;
+    const answeredClarifications = taskResult.clarifications?.filter(c => c.answer?.trim()).length || 0;
+
+    if (goalLength > 150 && hasClarifications && answeredClarifications >= 2) {
+      return 'High';
+    } else if (goalLength > 80 && (hasClarifications || answeredClarifications > 0)) {
+      return 'Medium';
+    }
+    return 'Low';
+  };
+
+  const getConfidenceColor = (level: ConfidenceLevel) => {
+    switch (level) {
+      case 'High':
+        return { bg: 'rgba(16, 185, 129, 0.1)', border: 'rgba(16, 185, 129, 0.3)', text: '#10b981' };
+      case 'Medium':
+        return { bg: 'rgba(245, 158, 11, 0.1)', border: 'rgba(245, 158, 11, 0.3)', text: '#f59e0b' };
+      case 'Low':
+        return { bg: 'rgba(239, 68, 68, 0.1)', border: 'rgba(239, 68, 68, 0.3)', text: '#ef4444' };
+    }
+  };
 
   const getStatusIcon = (status: ExecutionStep['status']) => {
     switch (status) {
@@ -292,6 +321,85 @@ export default function ExecutingPage() {
             <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.65)' }}>
               All steps completed successfully. Your deliverables are below.
             </p>
+          </div>
+
+          {/* Trust Signals: How This Was Created */}
+          <div style={{
+            background: '#ffffff',
+            border: '1px solid rgba(255,255,255,0.1)',
+            borderRadius: '12px',
+            padding: '24px',
+          }}>
+            <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#000', marginBottom: '20px' }}>How This Was Created</h3>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '20px' }}>
+              {/* Confidence */}
+              <div style={{
+                background: getConfidenceColor(getConfidenceLevel()).bg,
+                border: `1px solid ${getConfidenceColor(getConfidenceLevel()).border}`,
+                borderRadius: '8px',
+                padding: '16px',
+              }}>
+                <p style={{ fontSize: '12px', color: 'rgba(0,0,0,0.65)', marginBottom: '4px' }}>Result Confidence</p>
+                <p style={{ fontSize: '18px', fontWeight: 700, color: getConfidenceColor(getConfidenceLevel()).text }}>
+                  {getConfidenceLevel()}
+                </p>
+                <p style={{ fontSize: '11px', color: 'rgba(0,0,0,0.5)', marginTop: '4px' }}>
+                  {getConfidenceLevel() === 'High' && 'Clear request + detailed context'}
+                  {getConfidenceLevel() === 'Medium' && 'Good context provided'}
+                  {getConfidenceLevel() === 'Low' && 'Add more details for better results'}
+                </p>
+              </div>
+
+              {/* Process */}
+              <div style={{
+                background: 'rgba(59, 130, 246, 0.1)',
+                border: '1px solid rgba(59, 130, 246, 0.3)',
+                borderRadius: '8px',
+                padding: '16px',
+              }}>
+                <p style={{ fontSize: '12px', color: 'rgba(0,0,0,0.65)', marginBottom: '4px' }}>Process</p>
+                <p style={{ fontSize: '14px', fontWeight: 600, color: '#1e40af' }}>2-Step Generation</p>
+                <p style={{ fontSize: '11px', color: 'rgba(0,0,0,0.5)', marginTop: '4px' }}>
+                  {taskResult?.clarifications && taskResult.clarifications.length > 0
+                    ? `Clarification + execution`
+                    : `Direct execution`}
+                </p>
+              </div>
+
+              {/* Models */}
+              <div style={{
+                background: 'rgba(139, 92, 246, 0.1)',
+                border: '1px solid rgba(139, 92, 246, 0.3)',
+                borderRadius: '8px',
+                padding: '16px',
+              }}>
+                <p style={{ fontSize: '12px', color: 'rgba(0,0,0,0.65)', marginBottom: '4px' }}>AI Models</p>
+                <p style={{ fontSize: '13px', color: '#7c3aed', fontWeight: 600 }}>Grok 2 + Gemini</p>
+                <p style={{ fontSize: '11px', color: 'rgba(0,0,0,0.5)', marginTop: '4px' }}>Question generation & execution</p>
+              </div>
+            </div>
+
+            {/* Clarifications Used */}
+            {taskResult?.clarifications && taskResult.clarifications.length > 0 && (
+              <div style={{
+                background: 'rgba(0,0,0,0.02)',
+                borderRadius: '8px',
+                padding: '12px',
+                borderLeft: '3px solid rgba(16, 185, 129, 0.5)',
+              }}>
+                <p style={{ fontSize: '12px', fontWeight: 600, color: '#000', marginBottom: '8px' }}>What shaped this result:</p>
+                <ul style={{ margin: 0, paddingLeft: '20px' }}>
+                  {taskResult.clarifications
+                    .filter((c: any) => c.answer?.trim())
+                    .map((c: any, idx: number) => (
+                      <li key={idx} style={{ fontSize: '12px', color: 'rgba(0,0,0,0.7)', marginBottom: '4px' }}>
+                        <strong>{c.question}:</strong> {c.answer.substring(0, 60)}{c.answer.length > 60 ? '...' : ''}
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            )}
           </div>
 
           {/* Result Preview */}

@@ -142,6 +142,7 @@ ${
       goal,
       category,
       result,
+      clarifications,
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
