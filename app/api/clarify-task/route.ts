@@ -1,7 +1,3 @@
-import { Anthropic } from '@anthropic-ai/sdk';
-
-const client = new Anthropic();
-
 export async function POST(request: Request) {
   try {
     const { goal, category } = await request.json();
@@ -10,6 +6,15 @@ export async function POST(request: Request) {
       return Response.json(
         { error: 'Goal is required' },
         { status: 400 }
+      );
+    }
+
+    const apiKey = process.env.GROK_API_KEY;
+    if (!apiKey) {
+      console.error('GROK_API_KEY not found in environment');
+      return Response.json(
+        { error: 'Grok API key not configured' },
+        { status: 500 }
       );
     }
 
@@ -26,18 +31,35 @@ Generate exactly 3 concise, specific clarifying questions that would help you be
 
 Return ONLY the questions, nothing else. One question per line.`;
 
-    const message = await client.messages.create({
-      model: 'claude-opus-4-7',
-      max_tokens: 300,
-      messages: [
-        {
-          role: 'user',
-          content: prompt,
-        },
-      ],
+    const response = await fetch('https://api.x.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: 'grok-beta',
+        messages: [
+          {
+            role: 'user',
+            content: prompt,
+          },
+        ],
+        max_tokens: 300,
+      }),
     });
 
-    const responseText = message.content[0].type === 'text' ? message.content[0].text : '';
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Grok API error:', response.status, errorText);
+      return Response.json(
+        { error: `Grok API failed: ${response.status} - ${errorText.substring(0, 100)}` },
+        { status: response.status }
+      );
+    }
+
+    const data = await response.json();
+    const responseText = data.choices?.[0]?.message?.content || '';
 
     const questions = responseText
       .split('\n')
