@@ -104,43 +104,74 @@ export default function NewTaskPage() {
   };
 
   return (
-    <div className="min-h-screen p-6 md:p-8 max-w-4xl">
+    <div style={{ minHeight: '100vh', padding: '48px', maxWidth: '900px', margin: '0 auto', background: '#000' }}>
       {/* Header */}
-      <div className="mb-12">
-        <h1 className="text-4xl font-bold text-text-primary mb-2">What would you like accomplished?</h1>
-        <p className="text-text-secondary">Describe your goal in plain English. OneShot will handle the rest.</p>
+      <div style={{ marginBottom: '48px' }}>
+        <h1 style={{ fontSize: '48px', fontWeight: 700, color: '#ffffff', marginBottom: '8px' }}>
+          What would you like accomplished?
+        </h1>
+        <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.6 }}>
+          Describe your goal in plain English. OneShot will handle the rest.
+        </p>
       </div>
 
       {/* Error Message */}
       {error && (
-        <div className="mb-8 p-4 bg-error bg-opacity-10 border border-error rounded-lg text-error">
+        <div style={{ marginBottom: '32px', padding: '16px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.5)', borderRadius: '8px', color: '#ef4444', fontSize: '14px' }}>
           {error}
         </div>
       )}
 
       {/* Main Input Form */}
-      <form onSubmit={handleSubmit} className="space-y-8">
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
         {/* Goal Input */}
-        <div className="space-y-4">
-          <div>
-            <textarea
-              value={goal}
-              onChange={(e) => setGoal(e.target.value)}
-              placeholder="What would you like accomplished?"
-              className="w-full px-6 py-4 bg-white border border-border-light rounded-lg text-lg text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent resize-none h-32"
-            />
-          </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <textarea
+            value={goal}
+            onChange={(e) => setGoal(e.target.value)}
+            placeholder="Describe what you need..."
+            style={{
+              width: '100%',
+              padding: '16px 20px',
+              background: 'rgba(255,255,255,0.95)',
+              border: '1px solid rgba(255,255,255,0.2)',
+              borderRadius: '8px',
+              fontSize: '16px',
+              color: '#000',
+              fontFamily: 'inherit',
+              resize: 'vertical',
+              minHeight: '200px',
+              outline: 'none',
+            }}
+          />
 
           {/* Examples */}
-          <div className="space-y-2">
-            <p className="text-sm text-text-secondary font-medium">Try one of these:</p>
-            <div className="flex flex-wrap gap-2">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.65)', fontWeight: 500 }}>Try one of these:</p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px' }}>
               {exampleGoals.map((example, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => handleExampleClick(example)}
-                  className="px-3 py-2 text-sm bg-bg-secondary border border-border-light rounded-lg text-text-secondary hover:text-text-primary hover:border-accent transition-colors"
+                  style={{
+                    padding: '12px 16px',
+                    fontSize: '13px',
+                    background: 'rgba(0,0,0,0.35)',
+                    border: '1px solid rgba(255,255,255,0.12)',
+                    borderRadius: '8px',
+                    color: 'rgba(255,255,255,0.65)',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)';
+                    e.currentTarget.style.color = '#ffffff';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
+                    e.currentTarget.style.color = 'rgba(255,255,255,0.65)';
+                  }}
                 >
                   {example}
                 </button>
@@ -150,82 +181,89 @@ export default function NewTaskPage() {
         </div>
 
         {/* Goal Type Selector */}
-        <div className="space-y-4">
-          <div>
-            <label className="block text-sm font-semibold text-text-primary mb-4">
-              What type of task is this?
-            </label>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {goalTypes.map((type) => {
-                const Icon = type.icon;
-                const isSelected = selectedType === type.id;
-                return (
-                  <button
-                    key={type.id}
-                    type="button"
-                    onClick={() => setSelectedType(type.id)}
-                    className={`p-4 rounded-lg border-2 transition-all flex flex-col items-center gap-2 ${
-                      isSelected
-                        ? 'border-accent bg-accent bg-opacity-5'
-                        : 'border-border-light hover:border-accent'
-                    }`}
-                  >
-                    <Icon className={`w-6 h-6 ${isSelected ? 'text-accent' : 'text-text-secondary'}`} />
-                    <span className={`text-sm font-medium ${isSelected ? 'text-accent' : 'text-text-secondary'}`}>
-                      {type.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <label style={{ fontSize: '14px', fontWeight: 600, color: '#ffffff' }}>
+            What type of task is this?
+          </label>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: '12px' }}>
+            {goalTypes.map((type) => {
+              const Icon = type.icon;
+              const isSelected = selectedType === type.id;
+              return (
+                <button
+                  key={type.id}
+                  type="button"
+                  onClick={() => setSelectedType(type.id)}
+                  style={{
+                    padding: '16px',
+                    borderRadius: '8px',
+                    border: isSelected ? '2px solid #ffffff' : '1px solid rgba(255,255,255,0.12)',
+                    background: isSelected ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.35)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: '8px',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                  }}
+                >
+                  <Icon style={{ width: '24px', height: '24px', color: isSelected ? '#ffffff' : 'rgba(255,255,255,0.65)' }} />
+                  <span style={{ fontSize: '13px', fontWeight: 500, color: isSelected ? '#ffffff' : 'rgba(255,255,255,0.65)' }}>
+                    {type.label}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {/* Submit Button */}
-        <div className="flex gap-4">
+        <div style={{ display: 'flex', gap: '16px' }}>
           <button
             type="submit"
             disabled={!goal.trim() || isSubmitting}
-            className="flex-1 px-6 py-4 bg-accent text-white rounded-lg font-semibold hover:bg-opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+            style={{
+              flex: 1,
+              padding: '14px 24px',
+              background: !goal.trim() || isSubmitting ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.2)',
+              border: '1px solid rgba(255,255,255,0.2)',
+              borderRadius: '8px',
+              color: '#ffffff',
+              fontSize: '14px',
+              fontWeight: 600,
+              cursor: !goal.trim() || isSubmitting ? 'not-allowed' : 'pointer',
+              opacity: !goal.trim() || isSubmitting ? 0.5 : 1,
+              transition: 'all 0.2s',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+            }}
           >
             {isSubmitting ? 'Executing...' : 'Execute'}
-            {!isSubmitting && <ArrowRight className="w-5 h-5" />}
+            {!isSubmitting && <ArrowRight size={18} />}
           </button>
           <Link
             href="/dashboard"
-            className="px-6 py-4 border border-border-light text-text-primary rounded-lg font-semibold hover:bg-bg-secondary transition-all"
+            style={{
+              padding: '14px 24px',
+              border: '1px solid rgba(255,255,255,0.12)',
+              borderRadius: '8px',
+              color: 'rgba(255,255,255,0.65)',
+              fontSize: '14px',
+              fontWeight: 600,
+              textDecoration: 'none',
+              cursor: 'pointer',
+              transition: 'all 0.2s',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
           >
             Cancel
           </Link>
         </div>
       </form>
-
-      {/* Info Box */}
-      <div className="mt-12 p-6 bg-bg-secondary rounded-lg border border-border-light">
-        <h3 className="font-semibold text-text-primary mb-3">How it works:</h3>
-        <ul className="space-y-2 text-text-secondary text-sm">
-          <li className="flex gap-3">
-            <span className="font-bold text-accent">1.</span>
-            <span>Describe your goal in natural language</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="font-bold text-accent">2.</span>
-            <span>OneShot analyzes and breaks down your request</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="font-bold text-accent">3.</span>
-            <span>Multi-agent workflows execute in parallel</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="font-bold text-accent">4.</span>
-            <span>Results are self-critiqued and optimized</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="font-bold text-accent">5.</span>
-            <span>You get a polished, ready-to-use result</span>
-          </li>
-        </ul>
-      </div>
     </div>
   );
 }
