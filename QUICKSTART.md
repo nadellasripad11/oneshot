@@ -1,91 +1,69 @@
-# OneShot Quick Start Guide
+# Quick Start
 
-## 🚀 Getting Started in 2 Minutes
+literally takes 2 minutes.
 
-### Step 1: Go to the App
-Open **https://oneshot-chi-nine.vercel.app** in your browser.
+## go here
 
-### Step 2: Create a Task
-1. Click **"New Task"** in the sidebar
-2. Describe what you want (e.g., "Write a business plan for an AI startup")
-3. Pick a category (optional but helps)
-4. Click **Execute**
+**[oneshot-chi-nine.vercel.app](https://oneshot-chi-nine.vercel.app)**
 
-### Step 3: Get Results
-Watch the progress timeline — it'll show you what's happening step by step. Once done, you'll see your result with options to:
-- **Copy** — Quick copy to clipboard (turns green when done)
-- **Download** — Save as a .txt file
-- **Share** — Share with others
-- **Create Another** — Go back and make another task
+## what to do
 
-That's it! 🎉
+1. click **new task**
+2. describe what you want. be natural. "write a business plan for an ai startup" or "5 cold email templates for b2b" — whatever
+3. pick a category if you want (helps oneshot understand the vibe)
+4. hit **execute**
+5. wait like 30 seconds
+6. get results
+7. copy it, download it, or save it
 
-## 💡 Example Tasks to Try
+done.
 
-**Business:**
-- "Write a 1-year business plan for my SaaS startup"
-- "Create a go-to-market strategy for a productivity app"
-- "Analyze competitors in the AI space"
+## things to try
 
-**Writing:**
-- "Write 5 email subject lines for a product launch"
-- "Create a professional bio for a tech founder"
-- "Draft a company mission statement"
+**business stuff:**
+- "write a 1-year business plan for my saas startup"
+- "create a go-to-market strategy for a productivity app"
+- "analyze competitors in the ai space"
 
-**Coding:**
-- "Create a React component for a user dashboard"
-- "Write a Python script that processes CSV files"
-- "Build a REST API endpoint in Node.js"
+**writing:**
+- "write 5 subject lines for a product launch email"
+- "create a professional bio for a tech founder"
+- "draft a company mission statement"
 
-**Design:**
-- "Describe a modern landing page layout for a SaaS product"
-- "Create a color palette for a tech startup"
-- "Design a mobile app onboarding flow"
+**code:**
+- "react component for a user dashboard"
+- "python script that processes csv files"
+- "rest api endpoint in node.js"
 
-## 🎯 Tips for Best Results
+**design:**
+- "modern landing page layout for a saas product"
+- "color palette for a tech startup"
+- "mobile app onboarding flow"
 
-1. **Be Specific** — "Write a marketing strategy" works better than "help with marketing"
-2. **Add Context** — "Write a business plan for an AI note-taking app targeting students" is better than just "business plan"
-3. **Pick a Category** — It helps OneShot understand what you need
-4. **One Goal at a Time** — Don't ask for 10 things; ask for one thing, get it, then ask for the next
+## pro tips
 
-## 🔧 Dashboard Pages
+- **be specific.** "write a marketing strategy" beats "help with marketing"
+- **add context.** "business plan for an ai note-taking app targeting college students" is way better than just "business plan"
+- **one thing at a time.** ask for one thing, get it, then ask for the next. don't dump 10 requests at once
+- **pick a category.** it helps
 
-- **Home** — Quick overview of recent tasks and stats
-- **New Task** — Where you create tasks
-- **Tasks** — View all your past tasks (searchable)
-- **Templates** — Pre-made task templates you can customize
-- **Saved Results** — Your favorite results for easy access
-- **Usage** — See credits used, time saved, success rate
-- **Settings** — Customize creativity level, quality, output format, writing style
+## the buttons explained
 
-## ❓ FAQ
+**copy** — copies to your clipboard. turns green when it works  
+**download** — saves as a .txt file  
+**share** — link to share  
+**expand** — see the full result in a bigger window  
+**refine** — adjust the output. make it shorter, longer, formal, casual, whatever  
+**undo** — if you refine it and hate it, undo
 
-**How long does a task take?**
-30 seconds to 2 minutes depending on complexity. Shorter tasks are faster.
+## questions?
 
-**Can I use the results commercially?**
-Yes! Whatever you create is yours to use, sell, or modify.
+**how fast?** 30 seconds for simple stuff (emails, outlines). a couple minutes for bigger things (research, plans).
 
-**What if I don't like the result?**
-Try rephrasing your request or adding more context. AI gets better with clarity.
+**can i use this commercially?** yes. whatever you create is yours. do whatever you want with it.
 
-**Is my data private?**
-Your tasks are processed through our system but not stored long-term or used for training.
+**what about privacy?** your tasks go to gemini. they're not stored forever or used to train anything. you're not the product.
 
-**Can I integrate this with my tools?**
-Not yet, but it's coming! For now, download or copy your results and use them wherever.
+**what if the result sucks?** rephrase it. add more details. ai gets better when you're specific.
 
-## 🚦 What's Coming Next
-
-- Real-time collaboration (share tasks with teammates)
-- Custom workflows (save your favorite task patterns)
-- Database of all results (even better search)
-- API access (integrate with your apps)
-- More output formats (PDF, HTML, Markdown)
-
----
-
-**Questions?** Check the GitHub repo or contact via the website.
-
-Happy creating! 🎨
+that's it. go build something.

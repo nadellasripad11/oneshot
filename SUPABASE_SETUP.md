@@ -1,18 +1,23 @@
-# Supabase Setup for OneShot
+# Supabase Setup
 
-## 1. Create a Supabase Project
+only do this if you want to save task history. app works without it.
 
-1. Go to [supabase.com](https://supabase.com)
-2. Sign up or log in
-3. Create a new project
-4. Note your **Project URL** and **Anon Key**
+## step 1: make a supabase project
 
-## 2. Create the Database Tables
+go to **[supabase.com](https://supabase.com)**  
+sign up  
+make a new project
 
-Run this SQL in your Supabase SQL editor:
+grab:
+- project url
+- anon key
+(settings → api)
+
+## step 2: create the table
+
+in supabase sql editor, run this:
 
 ```sql
--- Create tasks table
 CREATE TABLE tasks (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   goal TEXT NOT NULL,
@@ -22,29 +27,24 @@ CREATE TABLE tasks (
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- Create index for faster queries
 CREATE INDEX tasks_created_at_idx ON tasks(created_at DESC);
 ```
 
-## 3. Set Environment Variables
-
-Add to your `.env.local`:
+## step 3: .env.local
 
 ```
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
-GEMINI_API_KEY=your_gemini_api_key
+NEXT_PUBLIC_SUPABASE_URL=your_url_here
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_key_here
+GEMINI_API_KEY=your_gemini_key
 ```
 
-## 4. Install Dependencies
+## step 4: install the sdk
 
 ```bash
 npm install @supabase/supabase-js
 ```
 
-## 5. Deploy to Vercel
-
-When deploying, add the same environment variables in Vercel project settings:
+## step 5: deploy
 
 ```bash
 vercel env add NEXT_PUBLIC_SUPABASE_URL production
@@ -52,10 +52,11 @@ vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY production
 vercel env add GEMINI_API_KEY production
 ```
 
-## Done!
+## what happens after
 
-Your OneShot app will now:
-- Track all tasks in the database
-- Show recent tasks on the home page
-- Display saved results
-- Apply rate limiting (5 requests per minute per IP)
+- tasks get saved
+- home page shows your history
+- results are persistent
+- rate limiting kicks in (5/min per ip)
+
+done.

@@ -1,34 +1,40 @@
-# Database & Rate Limiting Setup
+# Database Setup
 
-## What's Been Implemented ✅
+you only need this if you want to save task history. the app works without it.
 
-### 1. **Database Integration**
-- Tasks are now saved to Supabase PostgreSQL
-- Recent tasks display on the home page
-- Supports saved results tracking
+## what this does
 
-### 2. **Rate Limiting**
-- 5 requests per minute per IP address
-- Returns clear error: "Too many requests. Try again in X seconds"
-- Prevents API abuse
+- saves tasks to a database (so you can see your history later)
+- prevents spam (5 requests per minute per ip)
+- lets users download their old results
 
-### 3. **Removed**
-- ❌ Usage page (no longer in sidebar)
-- ❌ Hardcoded sample tasks
+## do you need it?
 
----
+**yes if:**
+- you want users to see their task history
+- you want to track usage
+- you're not ok with losing results on refresh
 
-## Setup Instructions
+**no if:**
+- you just want it to work right now
+- users are fine with one-time use
 
-### Step 1: Create Supabase Project
+## setup (if you want it)
 
-1. Go to [supabase.com](https://supabase.com) and create a free account
-2. Create a new project
-3. Note your **Project URL** and **Anon Key** from Settings → API
+### 1. create supabase account
 
-### Step 2: Create Database Table
+go to **[supabase.com](https://supabase.com)**  
+sign up (it's free)  
+create a new project
 
-In your Supabase SQL editor, run:
+note down:
+- project url
+- anon key
+(both in settings → api)
+
+### 2. make the table
+
+in supabase, go to sql editor and run:
 
 ```sql
 CREATE TABLE tasks (
@@ -43,9 +49,7 @@ CREATE TABLE tasks (
 CREATE INDEX tasks_created_at_idx ON tasks(created_at DESC);
 ```
 
-### Step 3: Update Environment Variables
-
-Edit `.env.local`:
+### 3. update .env.local
 
 ```
 GEMINI_API_KEY=your_gemini_key
@@ -53,7 +57,7 @@ NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
 ```
 
-### Step 4: Deploy to Vercel
+### 4. deploy to vercel
 
 ```bash
 vercel env add NEXT_PUBLIC_SUPABASE_URL production
@@ -62,21 +66,18 @@ vercel env add GEMINI_API_KEY production
 vercel deploy --prod
 ```
 
----
+## what works now
 
-## Features Now Working
+- ✅ tasks auto-save
+- ✅ home page shows recent tasks
+- ✅ rate limiting (5/min per ip)
+- ✅ results persist on refresh
+- ✅ no credit system (everything free)
 
-✅ Tasks saved to database automatically  
-✅ Home page shows recent tasks  
-✅ Rate limiting prevents abuse  
-✅ "Saved Results" page ready for results  
-✅ No "Usage" page (removed)  
-✅ All tasks are free (no credits system)
+## test it
 
----
+1. submit a task → appears on home page
+2. submit 6 in a row → "try again in x seconds" error
+3. refresh page → task is still there
 
-## Testing
-
-1. Submit a task → should appear on home page
-2. Submit 6 tasks quickly → should get "Try again in X seconds"
-3. Refresh home page → tasks should persist
+if that works, you're good.

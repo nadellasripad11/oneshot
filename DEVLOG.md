@@ -1,55 +1,57 @@
-# OneShot Devlog
+# Devlog
 
-## June 28 — From MVP to Production SaaS
-**Total Time:** 0h 42m
+## how oneshot went from idea to live product
 
-### what got shipped today
+basically, i got tired of fighting with prompts. you write one, it's close but not quite right. tweak it. regenerate. waste credits. spend an hour for one decent output.
 
-**session 1 (0h 27m):** got the core working. fixed gemini api integration (had to switch from gemini-1.5-flash to gemini-2.5-flash). debugged task execution routing — turns out next.js client-side navigation matters more than i thought. deployed to vercel and it actually worked. copy buttons, download, everything functional. real results coming back from real ai. no placeholders.
+so i built something that just takes your goal and gives you results. no tweaking. no pain.
 
-**session 2 (0h 15m):** went from prototype to real product. added supabase so tasks persist instead of vanishing. implemented rate limiting (5 req/min per IP) with clean error messages. built 8 templates with optimized prompts for real workflows (business plan, landing page, marketing strategy, research, study guide, product requirements, sales emails, investor pitch). added keyboard shortcuts (Cmd+K) because power users exist and they deserve fast access. made a full-screen result modal so you can actually read long outputs. settings persist to localStorage so preferences stick around. updated home page, tasks page, and saved results page to pull real data from database. everything gracefully degrades if database isn't configured.
+## session 1 (27 mins) - get it working
 
-### the arc
+- wired up gemini api (switched to 2.5-flash, way better)
+- task execution routing (next.js client-side navigation is weird until you get it)
+- deployed to vercel
+- copy button, download, everything works
+- real results from real ai
 
-started with "this doesn't persist data at all" → ended with "this is a legit SaaS app."
+no placeholders. no fake data.
 
-no credits system. no fake stats. no bloat. just real functionality. templates that actually work. database that actually saves. keyboard shortcuts that actually speed things up.
+## session 2 (15 mins) - make it real
 
-still under 10kb of production js. deployment is one command. everything has a reason.
+- added supabase so tasks don't disappear
+- rate limiting (5 per minute per ip, clean errors)
+- 8 templates that actually work (business plan, landing page, marketing strategy, research, study guide, product requirements, sales emails, investor pitch)
+- keyboard shortcut (Cmd+K) because power users deserve fast access
+- full-screen result modal so you can actually read long outputs
+- settings persistence with localStorage
+- all pages pull real data from the database
 
-### what matters
+if the database isn't set up, everything still works. graceful degradation.
 
-the app works. users can describe a goal, hit execute, and get professional results without tweaking prompts. they can save their work. they can use templates to get started faster. they can customize settings. power users can hit Cmd+K from anywhere.
+## the honest part
 
-it's not perfect but it's honest. it does what it says. no smoke.
+it's not perfect. it's real.
+
+no credits system. no fake stats. no bloat. just actual functionality. templates that work. database that saves. keyboard shortcuts that actually speed things up.
+
+production bundle is still under 10kb. deployment is one command.
+
+everything has a reason to exist.
+
+## what matters
+
+users can describe a goal, hit execute, and get professional results without touching prompts. they can save their work. they can use templates to get started faster. they can customize things. power users can hit Cmd+K from anywhere.
+
+it does what it says. no smoke.
 
 ready for real users. 🚀
 
 ---
 
-## Quick Hits — What Changed
+## by the numbers
 
-| Feature | Impact |
-|---------|--------|
-| Supabase integration | Tasks persist. Data survives. |
-| Rate limiting | 5 req/min per IP. API stays sane. |
-| 8 templates | Business plans, landing pages, strategies ready to go. |
-| Cmd+K shortcuts | Jump to tasks from anywhere. |
-| Result modal | Full results without scroll hell. |
-| Settings persistence | Preferences stick around. |
-| Real data binding | Home/Tasks/Results pages pull actual data. |
-
-### By the Numbers
-- **42 minutes** coded
+- **42 minutes** total work
 - **4 commits** shipped
 - **8 templates** ready
-- **10kb** production bundle
-- **0 bloat** features
+- **10kb** production bundle (no bloat)
 - **∞ ready** for users
-
-### The Honest Take
-This isn't a prototype. It's not "almost there." It works end-to-end: describe goal → get professional result → download/save/use. No prompt tweaking. No retries. No fake features.
-
-Database is optional (gracefully degrades). Keyboard shortcuts work. Templates are actually useful. Settings persist. Copy/download buttons don't lie.
-
-Ship it. ✅
