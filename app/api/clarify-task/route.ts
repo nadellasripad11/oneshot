@@ -51,14 +51,28 @@ Return ONLY the questions, nothing else. One question per line.`;
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error('Grok API error:', response.status, errorText);
+      console.error('Grok API error details:', {
+        status: response.status,
+        statusText: response.statusText,
+        error: errorText,
+        apiKey: apiKey ? 'present' : 'missing',
+      });
       return Response.json(
-        { error: `Grok API error: ${response.status}` },
+        { error: `Grok API failed: ${response.status} - ${errorText.substring(0, 100)}` },
         { status: response.status }
       );
     }
 
-    const data = await response.json();
+    let data;
+    try {
+      data = await response.json();
+    } catch (parseErr) {
+      console.error('Failed to parse Grok response:', parseErr);
+      return Response.json(
+        { error: 'Invalid response from Grok API' },
+        { status: 500 }
+      );
+    }
     const responseText = data.choices?.[0]?.message?.content || '';
 
     const questions = responseText

@@ -99,7 +99,8 @@ export default function NewTaskPage() {
       setShowClarification(true);
     } catch (err) {
       console.error('Error generating questions:', err);
-      setError('Could not generate questions. You can still execute or try again.');
+      const errorMsg = err instanceof Error ? err.message : 'Unknown error';
+      setError(`Could not generate questions: ${errorMsg}`);
       setIsLoadingQuestions(false);
       // Don't auto-submit, let user decide
     } finally {
