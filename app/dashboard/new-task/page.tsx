@@ -25,12 +25,21 @@ const exampleGoals = [
   'Design a product mockup',
 ];
 
+interface ClarifyingQuestion {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export default function NewTaskPage() {
   const router = useRouter();
   const [goal, setGoal] = useState('');
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showClarification, setShowClarification] = useState(false);
+  const [clarifyingQuestions, setClarifyingQuestions] = useState<ClarifyingQuestion[]>([]);
+  const [isLoadingQuestions, setIsLoadingQuestions] = useState(false);
 
   // Load template if coming from templates page
   useEffect(() => {
@@ -58,10 +67,46 @@ export default function NewTaskPage() {
     }
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const generateClarifyingQuestions = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!goal.trim()) return;
 
+    setIsLoadingQuestions(true);
+    setError(null);
+
+    try {
+      const response = await fetch('/api/clarify-task', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          goal: goal.trim(),
+          category: selectedType,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to generate clarifying questions');
+      }
+
+      const data = await response.json();
+      setClarifyingQuestions(
+        data.questions.map((q: string, idx: number) => ({
+          id: `q${idx}`,
+          question: q,
+          answer: '',
+        }))
+      );
+      setShowClarification(true);
+    } catch (err) {
+      console.error('Error generating questions:', err);
+      setError('Failed to generate clarifying questions. Proceeding without clarification.');
+      submitTask();
+    } finally {
+      setIsLoadingQuestions(false);
+    }
+  };
+
+  const submitTask = async () => {
     setIsSubmitting(true);
     setError(null);
 
@@ -72,6 +117,7 @@ export default function NewTaskPage() {
         body: JSON.stringify({
           goal: goal.trim(),
           category: selectedType,
+          clarifications: clarifyingQuestions.map(q => ({ question: q.question, answer: q.answer })),
         }),
       });
 
@@ -85,18 +131,22 @@ export default function NewTaskPage() {
 
       const data = await response.json();
 
-      // Store the result in sessionStorage to pass to execution page
       if (typeof window !== 'undefined') {
         sessionStorage.setItem('taskResult', JSON.stringify(data));
       }
 
-      // Redirect to execution page
       router.push('/dashboard/executing/1');
     } catch (err) {
       console.error('Task submission error:', err);
       setError(err instanceof Error ? err.message : 'An error occurred');
       setIsSubmitting(false);
     }
+  };
+
+  const handleClarificationAnswerChange = (id: string, answer: string) => {
+    setClarifyingQuestions(prev =>
+      prev.map(q => q.id === id ? { ...q, answer } : q)
+    );
   };
 
   const handleExampleClick = (example: string) => {
@@ -122,8 +172,107 @@ export default function NewTaskPage() {
         </div>
       )}
 
+      {/* Clarification Modal */}
+      {showClarification && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'rgba(0,0,0,0.8)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 50,
+        }}>
+          <div style={{
+            background: '#000',
+            border: '1px solid rgba(255,255,255,0.12)',
+            borderRadius: '12px',
+            padding: '40px',
+            maxWidth: '600px',
+            maxHeight: '80vh',
+            overflowY: 'auto',
+          }}>
+            <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#ffffff', marginBottom: '24px' }}>
+              Quick Questions
+            </h2>
+            <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.65)', marginBottom: '32px' }}>
+              Help us understand your goal better with a few quick answers.
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', marginBottom: '32px' }}>
+              {clarifyingQuestions.map((q) => (
+                <div key={q.id} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <label style={{ fontSize: '13px', fontWeight: 600, color: '#ffffff' }}>
+                    {q.question}
+                  </label>
+                  <textarea
+                    value={q.answer}
+                    onChange={(e) => handleClarificationAnswerChange(q.id, e.target.value)}
+                    placeholder="Your answer..."
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      background: 'rgba(255,255,255,0.95)',
+                      border: '1px solid rgba(255,255,255,0.2)',
+                      borderRadius: '6px',
+                      fontSize: '14px',
+                      color: '#000',
+                      fontFamily: 'inherit',
+                      resize: 'vertical',
+                      minHeight: '80px',
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', gap: '12px' }}>
+              <button
+                onClick={submitTask}
+                disabled={isSubmitting}
+                style={{
+                  flex: 1,
+                  padding: '12px 20px',
+                  background: 'rgba(255,255,255,0.2)',
+                  border: '1px solid rgba(255,255,255,0.2)',
+                  borderRadius: '8px',
+                  color: '#ffffff',
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                  opacity: isSubmitting ? 0.5 : 1,
+                }}
+              >
+                {isSubmitting ? 'Executing...' : 'Execute with Clarifications'}
+              </button>
+              <button
+                onClick={() => {
+                  setShowClarification(false);
+                  setClarifyingQuestions([]);
+                }}
+                style={{
+                  padding: '12px 20px',
+                  background: 'rgba(0,0,0,0.35)',
+                  border: '1px solid rgba(255,255,255,0.12)',
+                  borderRadius: '8px',
+                  color: 'rgba(255,255,255,0.65)',
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Back
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Main Input Form */}
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+      <form onSubmit={generateClarifyingQuestions} style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
         {/* Goal Input */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <textarea
@@ -221,18 +370,18 @@ export default function NewTaskPage() {
         <div style={{ display: 'flex', gap: '16px' }}>
           <button
             type="submit"
-            disabled={!goal.trim() || isSubmitting}
+            disabled={!goal.trim() || isLoadingQuestions || isSubmitting}
             style={{
               flex: 1,
               padding: '14px 24px',
-              background: !goal.trim() || isSubmitting ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.2)',
+              background: !goal.trim() || isLoadingQuestions || isSubmitting ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.2)',
               border: '1px solid rgba(255,255,255,0.2)',
               borderRadius: '8px',
               color: '#ffffff',
               fontSize: '14px',
               fontWeight: 600,
-              cursor: !goal.trim() || isSubmitting ? 'not-allowed' : 'pointer',
-              opacity: !goal.trim() || isSubmitting ? 0.5 : 1,
+              cursor: !goal.trim() || isLoadingQuestions || isSubmitting ? 'not-allowed' : 'pointer',
+              opacity: !goal.trim() || isLoadingQuestions || isSubmitting ? 0.5 : 1,
               transition: 'all 0.2s',
               display: 'flex',
               alignItems: 'center',
@@ -240,8 +389,8 @@ export default function NewTaskPage() {
               gap: '8px',
             }}
           >
-            {isSubmitting ? 'Executing...' : 'Execute'}
-            {!isSubmitting && <ArrowRight size={18} />}
+            {isLoadingQuestions ? 'Generating questions...' : 'Execute'}
+            {!isLoadingQuestions && !isSubmitting && <ArrowRight size={18} />}
           </button>
           <Link
             href="/dashboard"

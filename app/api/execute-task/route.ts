@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { goal, category } = await request.json();
+    const { goal, category, clarifications } = await request.json();
 
     if (!goal) {
       return NextResponse.json({ error: 'Goal is required' }, { status: 400 });
@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
     // Create a prompt that guides Gemini to produce the right output
-    const prompt = `You are an expert AI assistant. The user has asked you to: "${goal}"
+    let prompt = `You are an expert AI assistant. The user has asked you to: "${goal}"
 
 Please provide a comprehensive, professional, and well-structured response.
 
@@ -71,9 +71,19 @@ ${
   category
     ? `The category for this task is: ${category}. Keep this context in mind while responding.`
     : ''
-}
+}`;
 
-Make sure your response is:
+    // Add clarifications if provided
+    if (clarifications && clarifications.length > 0) {
+      prompt += `\n\nAdditional context from the user:\n`;
+      clarifications.forEach((c: { question: string; answer: string }) => {
+        if (c.answer.trim()) {
+          prompt += `- ${c.question}\n  Answer: ${c.answer}\n`;
+        }
+      });
+    }
+
+    prompt += `\n\nMake sure your response is:
 - Clear and well-organized
 - Actionable and practical
 - High quality and professional
