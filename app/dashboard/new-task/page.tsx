@@ -16,6 +16,49 @@ const goalTypes = [
   { id: 'general', label: 'General', icon: Globe, color: 'text-indigo-600' },
 ];
 
+const clarificationTemplates: Record<string, string[]> = {
+  research: [
+    'What specific industry or market are you researching?',
+    'Who is the primary audience for this research?',
+    'What decisions or actions will this research inform?',
+  ],
+  writing: [
+    'What is the primary purpose of this content?',
+    'Who is the intended audience?',
+    'What tone and style do you prefer?',
+  ],
+  coding: [
+    'What programming language or framework?',
+    'What specific problem are you trying to solve?',
+    'Any constraints or requirements?',
+  ],
+  design: [
+    'Who is the target user or audience?',
+    'What problem does this design solve?',
+    'Any brand guidelines or style preferences?',
+  ],
+  business: [
+    'What is your target market or customer?',
+    'What are your main goals for this?',
+    'What is your timeline or constraints?',
+  ],
+  marketing: [
+    'Who is your target audience?',
+    'What are your main marketing goals?',
+    'What is your budget or resource constraints?',
+  ],
+  education: [
+    'What is the skill level of the learners?',
+    'What is the primary learning objective?',
+    'How long should this take to complete?',
+  ],
+  general: [
+    'What is the main goal or outcome you want?',
+    'Who will use or benefit from this?',
+    'What constraints or requirements do you have?',
+  ],
+};
+
 const exampleGoals = [
   'Create a landing page copy for an AI scheduling assistant targeting small businesses',
   'Write a 5-email cold outreach sequence for a B2B SaaS product launching in Q3',
@@ -72,41 +115,20 @@ export default function NewTaskPage() {
     if (!goal.trim()) return;
 
     setIsLoadingQuestions(true);
-    setError(null);
 
-    try {
-      const response = await fetch('/api/clarify-task', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          goal: goal.trim(),
-          category: selectedType,
-        }),
-      });
+    // Use template questions based on category
+    const category = selectedType || 'general';
+    const templateQuestions = clarificationTemplates[category] || clarificationTemplates.general;
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to generate clarifying questions');
-      }
-
-      setClarifyingQuestions(
-        data.questions.map((q: string, idx: number) => ({
-          id: `q${idx}`,
-          question: q,
-          answer: '',
-        }))
-      );
-      setShowClarification(true);
-    } catch (err) {
-      console.error('Error generating questions:', err);
-      const errorMsg = err instanceof Error ? err.message : 'Unknown error';
-      setError(`Clarification issue: ${errorMsg}`);
-      setIsLoadingQuestions(false);
-      // Don't auto-submit, let user decide
-    } finally {
-      setIsLoadingQuestions(false);
-    }
+    setClarifyingQuestions(
+      templateQuestions.map((q: string, idx: number) => ({
+        id: `q${idx}`,
+        question: q,
+        answer: '',
+      }))
+    );
+    setShowClarification(true);
+    setIsLoadingQuestions(false);
   };
 
   const submitTask = async () => {
