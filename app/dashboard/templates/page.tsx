@@ -84,7 +84,6 @@ export default function TemplatesPage() {
   const router = useRouter();
 
   const useTemplate = (template: typeof templates[0]) => {
-    // Store template in sessionStorage and redirect to new-task
     if (typeof window !== 'undefined') {
       sessionStorage.setItem('templatePrompt', template.prompt);
       sessionStorage.setItem('templateCategory', template.category);
@@ -93,35 +92,72 @@ export default function TemplatesPage() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-6xl">
+    <div style={{ padding: '24px 32px', maxWidth: '1400px', margin: '0 auto', background: '#000' }}>
       {/* Header */}
-      <div className="mb-12">
-        <h1 className="text-3xl font-bold text-text-primary mb-2">Templates</h1>
-        <p className="text-text-secondary">
+      <div style={{ marginBottom: '48px' }}>
+        <h1 style={{ fontSize: '32px', fontWeight: 700, color: '#ffffff', marginBottom: '8px' }}>Templates</h1>
+        <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.65)' }}>
           Pre-built workflows optimized for specific use cases. Pick one and customize it.
         </p>
       </div>
 
       {/* Templates Grid */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+          gap: '24px',
+        }}
+      >
         {templates.map((template) => {
           const Icon = template.icon;
           return (
             <button
               key={template.id}
               onClick={() => useTemplate(template)}
-              className="group p-6 bg-white rounded-lg border border-border-light hover:shadow-lg hover:border-accent transition-all text-left"
+              style={{
+                background: '#ffffff',
+                border: '1px solid rgba(255,255,255,0.1)',
+                borderRadius: '12px',
+                padding: '24px',
+                textAlign: 'left',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+                display: 'flex',
+                flexDirection: 'column',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.3)';
+                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
+              }}
             >
-              <div className="flex items-start justify-between mb-4">
-                <Icon className="w-8 h-8 text-accent" />
-                <span className="px-2 py-1 text-xs font-medium bg-bg-secondary text-text-secondary rounded">
+              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '16px' }}>
+                <Icon style={{ width: '32px', height: '32px', color: '#000' }} />
+                <span
+                  style={{
+                    padding: '4px 12px',
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    background: 'rgba(0,0,0,0.1)',
+                    color: 'rgba(0,0,0,0.65)',
+                    borderRadius: '4px',
+                  }}
+                >
                   {template.category}
                 </span>
               </div>
-              <h3 className="text-lg font-semibold text-text-primary mb-2">{template.name}</h3>
-              <p className="text-sm text-text-secondary mb-4">{template.description}</p>
-              <div className="flex items-center gap-2 text-accent font-semibold group-hover:gap-3 transition-all">
-                Use Template <ArrowRight className="w-4 h-4" />
+              <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#000', marginBottom: '8px' }}>
+                {template.name}
+              </h3>
+              <p style={{ fontSize: '13px', color: 'rgba(0,0,0,0.65)', marginBottom: '16px', flex: 1, lineHeight: 1.6 }}>
+                {template.description}
+              </p>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#000', fontWeight: 600, fontSize: '13px' }}>
+                Use Template <ArrowRight style={{ width: '16px', height: '16px' }} />
               </div>
             </button>
           );

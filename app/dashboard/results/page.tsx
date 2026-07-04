@@ -65,64 +65,144 @@ export default function ResultsPage() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-6xl">
+    <div style={{ padding: '24px 32px', maxWidth: '1400px', margin: '0 auto', background: '#000' }}>
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-text-primary mb-2">Saved Results</h1>
-        <p className="text-text-secondary">All your completed tasks</p>
+      <div style={{ marginBottom: '32px' }}>
+        <h1 style={{ fontSize: '32px', fontWeight: 700, color: '#ffffff', marginBottom: '8px' }}>Saved Results</h1>
+        <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.65)' }}>All your completed tasks</p>
       </div>
 
       {loading ? (
-        <div className="text-center py-12">
-          <p className="text-text-secondary">Loading results...</p>
+        <div style={{ textAlign: 'center', padding: '48px 0' }}>
+          <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '14px' }}>Loading results...</p>
         </div>
       ) : results.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-lg border border-border-light">
-          <p className="text-text-secondary mb-4">No results yet</p>
+        <div style={{
+          textAlign: 'center',
+          padding: '48px',
+          background: '#ffffff',
+          borderRadius: '8px',
+          border: '1px solid rgba(255,255,255,0.1)',
+        }}>
+          <p style={{ color: 'rgba(0,0,0,0.65)', marginBottom: '16px', fontSize: '14px' }}>No results yet</p>
           <Link
             href="/dashboard/new-task"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-white rounded-lg font-medium hover:bg-opacity-90"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '8px 16px',
+              background: 'rgba(255,255,255,0.2)',
+              border: '1px solid rgba(255,255,255,0.2)',
+              borderRadius: '8px',
+              color: '#ffffff',
+              fontWeight: 600,
+              textDecoration: 'none',
+              fontSize: '13px',
+              cursor: 'pointer',
+            }}
           >
-            <Plus className="w-4 h-4" />
+            <Plus style={{ width: '16px', height: '16px' }} />
             Create Your First Task
           </Link>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {results.map((result) => (
-            <div key={result.id} className="bg-white rounded-lg border border-border-light p-6">
-              <h3 className="text-lg font-semibold text-text-primary mb-2">{result.goal}</h3>
-              <p className="text-sm text-text-secondary mb-4 capitalize">{result.category}</p>
+            <div
+              key={result.id}
+              style={{
+                background: '#ffffff',
+                borderRadius: '8px',
+                border: '1px solid rgba(255,255,255,0.1)',
+                padding: '24px',
+              }}
+            >
+              <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#000', marginBottom: '8px' }}>
+                {result.goal}
+              </h3>
+              <p style={{ fontSize: '12px', color: 'rgba(0,0,0,0.65)', marginBottom: '16px', textTransform: 'capitalize' }}>
+                {result.category}
+              </p>
 
-              <div className="bg-bg-secondary rounded-lg p-4 mb-4 max-h-48 overflow-y-auto whitespace-pre-wrap text-sm text-text-primary leading-relaxed">
+              <div
+                style={{
+                  background: '#f5f5f5',
+                  borderRadius: '6px',
+                  padding: '16px',
+                  marginBottom: '16px',
+                  maxHeight: '240px',
+                  overflowY: 'auto',
+                  whiteSpace: 'pre-wrap',
+                  fontSize: '13px',
+                  color: '#000',
+                  lineHeight: 1.6,
+                }}
+              >
                 {result.result}
               </div>
 
-              <p className="text-xs text-text-secondary mb-4">
+              <p style={{ fontSize: '11px', color: 'rgba(0,0,0,0.5)', marginBottom: '16px' }}>
                 {new Date(result.created_at).toLocaleString()}
               </p>
 
-              <div className="flex gap-2">
+              <div style={{ display: 'flex', gap: '8px' }}>
                 <button
                   onClick={() => copyResult(result.id, result.result)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg font-medium text-sm transition-all ${
-                    copied === result.id
-                      ? 'bg-success text-white'
-                      : 'border border-border-light text-text-primary hover:bg-bg-secondary'
-                  }`}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '8px 12px',
+                    borderRadius: '6px',
+                    fontWeight: 600,
+                    fontSize: '12px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    background: copied === result.id ? '#10b981' : 'rgba(0,0,0,0.05)',
+                    color: copied === result.id ? '#ffffff' : '#000',
+                    transition: 'all 0.2s',
+                  }}
                 >
-                  <Copy className="w-4 h-4" />
+                  <Copy style={{ width: '14px', height: '14px' }} />
                   {copied === result.id ? 'Copied!' : 'Copy'}
                 </button>
                 <button
                   onClick={() => downloadResult(result.goal, result.result)}
-                  className="flex items-center gap-2 px-3 py-2 border border-border-light text-text-primary rounded-lg font-medium hover:bg-bg-secondary transition-all text-sm"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '8px 12px',
+                    border: '1px solid rgba(0,0,0,0.1)',
+                    borderRadius: '6px',
+                    color: '#000',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    fontSize: '12px',
+                    background: 'transparent',
+                  }}
                 >
-                  <Download className="w-4 h-4" />
+                  <Download style={{ width: '14px', height: '14px' }} />
                   Download
                 </button>
-                <button className="flex items-center gap-2 px-3 py-2 border border-border-light text-text-secondary rounded-lg font-medium hover:text-error transition-all text-sm ml-auto">
-                  <Trash2 className="w-4 h-4" />
+                <button
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '8px 12px',
+                    border: '1px solid rgba(0,0,0,0.1)',
+                    borderRadius: '6px',
+                    color: 'rgba(0,0,0,0.65)',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    fontSize: '12px',
+                    background: 'transparent',
+                    marginLeft: 'auto',
+                  }}
+                >
+                  <Trash2 style={{ width: '14px', height: '14px' }} />
                 </button>
               </div>
             </div>

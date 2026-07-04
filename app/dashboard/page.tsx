@@ -63,71 +63,142 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-6xl">
+    <div style={{ padding: '24px 32px', maxWidth: '1400px', margin: '0 auto', background: '#000' }}>
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-text-primary mb-2">Welcome back</h1>
-        <p className="text-text-secondary">Ready to accomplish your next goal?</p>
+      <div style={{ marginBottom: '32px' }}>
+        <h1 style={{ fontSize: '32px', fontWeight: 700, color: '#ffffff', marginBottom: '8px' }}>Welcome back</h1>
+        <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.65)' }}>Ready to accomplish your next goal?</p>
       </div>
 
       {/* New Task CTA */}
-      <div className="mb-8">
+      <div style={{ marginBottom: '32px' }}>
         <Link
           href="/dashboard/new-task"
-          className="inline-flex items-center gap-3 px-6 py-4 bg-accent text-white rounded-lg font-semibold hover:bg-opacity-90 transition-all"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '12px',
+            padding: '12px 24px',
+            background: 'rgba(255,255,255,0.2)',
+            border: '1px solid rgba(255,255,255,0.2)',
+            borderRadius: '8px',
+            color: '#ffffff',
+            fontWeight: 600,
+            textDecoration: 'none',
+            cursor: 'pointer',
+            fontSize: '14px',
+          }}
         >
-          <Plus className="w-5 h-5" />
+          <Plus style={{ width: '20px', height: '20px' }} />
           Create New Task
         </Link>
       </div>
 
       {/* Recent Tasks */}
       <div>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-text-primary">Recent Tasks</h2>
-          <Link href="/dashboard/tasks" className="text-accent font-medium hover:underline">
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
+          <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#ffffff' }}>Recent Tasks</h2>
+          <Link
+            href="/dashboard/tasks"
+            style={{ color: '#ffffff', fontWeight: 500, textDecoration: 'none', fontSize: '14px' }}
+          >
             View All
           </Link>
         </div>
 
         {loading ? (
-          <div className="bg-white rounded-lg border border-border-light p-8 text-center">
-            <p className="text-text-secondary">Loading tasks...</p>
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '8px',
+            border: '1px solid rgba(255,255,255,0.1)',
+            padding: '32px',
+            textAlign: 'center',
+          }}>
+            <p style={{ color: 'rgba(0,0,0,0.65)', fontSize: '14px' }}>Loading tasks...</p>
           </div>
         ) : tasks.length === 0 ? (
-          <div className="bg-white rounded-lg border border-border-light p-8 text-center">
-            <p className="text-text-secondary mb-4">No tasks yet</p>
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '8px',
+            border: '1px solid rgba(255,255,255,0.1)',
+            padding: '32px',
+            textAlign: 'center',
+          }}>
+            <p style={{ color: 'rgba(0,0,0,0.65)', fontSize: '14px', marginBottom: '16px' }}>No tasks yet</p>
             <Link
               href="/dashboard/new-task"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-white rounded-lg font-medium hover:bg-opacity-90"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '8px 16px',
+                background: 'rgba(255,255,255,0.2)',
+                border: '1px solid rgba(255,255,255,0.2)',
+                borderRadius: '8px',
+                color: '#ffffff',
+                fontWeight: 600,
+                textDecoration: 'none',
+                fontSize: '13px',
+                cursor: 'pointer',
+              }}
             >
-              <Plus className="w-4 h-4" />
+              <Plus style={{ width: '16px', height: '16px' }} />
               Create Your First Task
             </Link>
           </div>
         ) : (
-          <div className="bg-white rounded-lg border border-border-light overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full">
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '8px',
+            border: '1px solid rgba(255,255,255,0.1)',
+            overflow: 'hidden',
+          }}>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  <tr className="border-b border-border-light bg-bg-secondary">
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-text-primary">Goal</th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-text-primary">Category</th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-text-primary">Date</th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-text-primary">Action</th>
+                  <tr style={{ borderBottom: '1px solid rgba(0,0,0,0.1)', background: 'rgba(0,0,0,0.05)' }}>
+                    <th style={{ padding: '16px 24px', textAlign: 'left', fontSize: '13px', fontWeight: 600, color: '#000' }}>
+                      Goal
+                    </th>
+                    <th style={{ padding: '16px 24px', textAlign: 'left', fontSize: '13px', fontWeight: 600, color: '#000' }}>
+                      Category
+                    </th>
+                    <th style={{ padding: '16px 24px', textAlign: 'left', fontSize: '13px', fontWeight: 600, color: '#000' }}>
+                      Date
+                    </th>
+                    <th style={{ padding: '16px 24px', textAlign: 'left', fontSize: '13px', fontWeight: 600, color: '#000' }}>
+                      Action
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {tasks.map((task) => (
-                    <tr key={task.id} className="border-b border-border-light hover:bg-bg-secondary transition-colors">
-                      <td className="px-6 py-4 text-sm text-text-primary font-medium max-w-xs truncate">
+                    <tr
+                      key={task.id}
+                      style={{
+                        borderBottom: '1px solid rgba(0,0,0,0.05)',
+                      }}
+                    >
+                      <td style={{ padding: '16px 24px', fontSize: '13px', color: '#000', fontWeight: 500, maxWidth: '300px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {task.goal}
                       </td>
-                      <td className="px-6 py-4 text-sm text-text-secondary capitalize">{task.category}</td>
-                      <td className="px-6 py-4 text-sm text-text-secondary">{formatDate(task.created_at)}</td>
-                      <td className="px-6 py-4 text-sm">
-                        <button className="text-text-secondary hover:text-error transition-colors">
-                          <Trash2 className="w-4 h-4" />
+                      <td style={{ padding: '16px 24px', fontSize: '13px', color: 'rgba(0,0,0,0.65)', textTransform: 'capitalize' }}>
+                        {task.category}
+                      </td>
+                      <td style={{ padding: '16px 24px', fontSize: '13px', color: 'rgba(0,0,0,0.65)' }}>
+                        {formatDate(task.created_at)}
+                      </td>
+                      <td style={{ padding: '16px 24px', fontSize: '13px' }}>
+                        <button
+                          style={{
+                            background: 'none',
+                            border: 'none',
+                            color: 'rgba(0,0,0,0.65)',
+                            cursor: 'pointer',
+                            padding: 0,
+                          }}
+                        >
+                          <Trash2 style={{ width: '16px', height: '16px' }} />
                         </button>
                       </td>
                     </tr>

@@ -74,10 +74,9 @@ export default function ExecutingPage() {
   const [taskResult, setTaskResult] = useState<TaskResult | null>(null);
   const [copied, setCopied] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [progress, setProgress] = useState(28); // Start at 28% since 2 steps are pre-completed
+  const [progress, setProgress] = useState(28);
 
   useEffect(() => {
-    // Get task result from sessionStorage
     const stored = sessionStorage.getItem('taskResult');
     if (stored) {
       try {
@@ -87,7 +86,6 @@ export default function ExecutingPage() {
       }
     }
 
-    // Simulate step progression
     const intervals: NodeJS.Timeout[] = [];
 
     intervals.push(
@@ -101,7 +99,7 @@ export default function ExecutingPage() {
               : step
           )
         );
-        setProgress(43); // 3/7 steps
+        setProgress(43);
       }, 2000)
     );
 
@@ -116,7 +114,7 @@ export default function ExecutingPage() {
               : step
           )
         );
-        setProgress(57); // 4/7 steps
+        setProgress(57);
       }, 4000)
     );
 
@@ -131,7 +129,7 @@ export default function ExecutingPage() {
               : step
           )
         );
-        setProgress(71); // 5/7 steps
+        setProgress(71);
       }, 6000)
     );
 
@@ -146,7 +144,7 @@ export default function ExecutingPage() {
               : step
           )
         );
-        setProgress(86); // 6/7 steps
+        setProgress(86);
       }, 8000)
     );
 
@@ -170,11 +168,11 @@ export default function ExecutingPage() {
   const getStatusIcon = (status: ExecutionStep['status']) => {
     switch (status) {
       case 'completed':
-        return <CheckCircle className="w-6 h-6 text-success" />;
+        return <CheckCircle style={{ width: '24px', height: '24px', color: '#10b981' }} />;
       case 'in_progress':
-        return <Loader className="w-6 h-6 text-accent animate-spin" />;
+        return <Loader style={{ width: '24px', height: '24px', color: '#ffffff', animation: 'spin 1s linear infinite' }} />;
       case 'pending':
-        return <Clock className="w-6 h-6 text-text-secondary" />;
+        return <Clock style={{ width: '24px', height: '24px', color: 'rgba(255,255,255,0.65)' }} />;
     }
   };
 
@@ -186,78 +184,93 @@ export default function ExecutingPage() {
     }, 0);
 
   return (
-    <div className="min-h-screen p-6 md:p-8 max-w-2xl">
+    <div style={{ minHeight: '100vh', padding: '24px', maxWidth: '800px', margin: '0 auto', background: '#000' }}>
       {/* Back Button */}
       <Link
         href="/dashboard"
-        className="inline-flex items-center gap-2 text-accent font-medium hover:underline mb-8"
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '8px',
+          color: '#ffffff',
+          fontWeight: 500,
+          textDecoration: 'none',
+          marginBottom: '32px',
+        }}
       >
-        <ArrowLeft className="w-4 h-4" />
+        <ArrowLeft style={{ width: '16px', height: '16px' }} />
         Back to Dashboard
       </Link>
 
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-text-primary mb-2">
+      <div style={{ marginBottom: '32px' }}>
+        <h1 style={{ fontSize: '32px', fontWeight: 700, color: '#ffffff', marginBottom: '8px' }}>
           {taskResult?.goal || 'Executing task...'}
         </h1>
-        <p className="text-text-secondary">
+        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.65)' }}>
           {taskResult?.category ? `Category: ${taskResult.category}` : 'Executing with Gemini'}
         </p>
       </div>
 
       {/* Progress Section */}
-      <div className="mb-12">
+      <div style={{ marginBottom: '48px' }}>
         {/* Large Percentage Display */}
-        <div className="mb-6 text-center">
-          <div className="text-6xl font-bold text-accent mb-2">{progress}%</div>
-          <p className="text-text-secondary">
+        <div style={{ marginBottom: '24px', textAlign: 'center' }}>
+          <div style={{ fontSize: '80px', fontWeight: 700, color: '#ffffff', marginBottom: '8px' }}>{progress}%</div>
+          <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.65)' }}>
             {isCompleted ? 'Complete!' : 'Executing task...'}
           </p>
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full h-3 bg-border-light rounded-full overflow-hidden">
+        <div style={{
+          width: '100%',
+          height: '12px',
+          background: 'rgba(255,255,255,0.12)',
+          borderRadius: '999px',
+          overflow: 'hidden',
+          marginBottom: '16px',
+        }}>
           <div
-            className="h-full bg-accent rounded-full transition-all duration-500"
             style={{
+              height: '100%',
+              background: '#ffffff',
+              borderRadius: '999px',
+              transition: 'width 0.5s',
               width: `${progress}%`,
             }}
           />
         </div>
 
         {/* Steps Counter */}
-        <div className="flex justify-between items-center mt-4">
-          <p className="text-sm text-text-secondary">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.65)' }}>
             {currentSteps.filter((s) => s.status === 'completed').length} of {currentSteps.length} steps complete
           </p>
-          <p className="text-sm text-text-secondary">{totalDuration.toFixed(1)}s elapsed</p>
+          <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.65)' }}>{totalDuration.toFixed(1)}s elapsed</p>
         </div>
       </div>
 
       {/* Steps Timeline */}
-      <div className="space-y-4 mb-12">
-        {currentSteps.map((step, idx) => (
-          <div key={step.id} className="relative">
-            {/* Connector Line */}
-            {idx < currentSteps.length - 1 && (
-              <div className="absolute left-3 top-12 w-0.5 h-12 bg-border-light" />
-            )}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '48px' }}>
+        {currentSteps.map((step) => (
+          <div key={step.id}>
+            <div style={{
+              background: '#ffffff',
+              padding: '24px',
+              borderRadius: '12px',
+              border: '1px solid rgba(255,255,255,0.1)',
+              display: 'flex',
+              gap: '16px',
+            }}>
+              <div style={{ flexShrink: 0 }}>{getStatusIcon(step.status)}</div>
 
-            {/* Step Card */}
-            <div className="relative bg-white p-6 rounded-lg border border-border-light hover:shadow-md transition-all">
-              <div className="flex gap-4">
-                {/* Icon */}
-                <div className="flex-shrink-0">{getStatusIcon(step.status)}</div>
-
-                {/* Content */}
-                <div className="flex-grow">
-                  <h3 className="font-semibold text-text-primary">{step.title}</h3>
-                  <p className="text-sm text-text-secondary mt-1">{step.description}</p>
-                  {step.duration && (
-                    <p className="text-xs text-text-secondary mt-2">{step.duration}</p>
-                  )}
-                </div>
+              <div style={{ flex: 1 }}>
+                <h3 style={{ fontWeight: 600, color: '#000', marginBottom: '4px' }}>{step.title}</h3>
+                <p style={{ fontSize: '13px', color: 'rgba(0,0,0,0.65)', marginBottom: '8px' }}>{step.description}</p>
+                {step.duration && (
+                  <p style={{ fontSize: '12px', color: 'rgba(0,0,0,0.5)' }}>{step.duration}</p>
+                )}
               </div>
             </div>
           </div>
@@ -266,28 +279,61 @@ export default function ExecutingPage() {
 
       {/* Completion State */}
       {isCompleted && (
-        <div className="animate-slide-in space-y-6">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {/* Success Message */}
-          <div className="bg-bg-secondary border border-border-light rounded-lg p-8 text-center">
-            <h2 className="text-2xl font-bold text-text-primary mb-2">Your task is ready!</h2>
-            <p className="text-text-secondary">
+          <div style={{
+            background: 'rgba(0,0,0,0.35)',
+            border: '1px solid rgba(255,255,255,0.12)',
+            borderRadius: '12px',
+            padding: '32px',
+            textAlign: 'center',
+          }}>
+            <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#ffffff', marginBottom: '8px' }}>Your task is ready!</h2>
+            <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.65)' }}>
               All steps completed successfully. Your deliverables are below.
             </p>
           </div>
 
           {/* Result Preview */}
-          <div className="bg-white border border-border-light rounded-lg p-8">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-text-primary">Your Result</h3>
+          <div style={{
+            background: '#ffffff',
+            border: '1px solid rgba(255,255,255,0.1)',
+            borderRadius: '12px',
+            padding: '24px',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#000' }}>Your Result</h3>
               <button
                 onClick={() => setModalOpen(true)}
-                className="flex items-center gap-2 px-3 py-1 text-sm text-accent hover:bg-bg-secondary rounded-lg transition-colors"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '8px 12px',
+                  fontSize: '13px',
+                  color: '#ffffff',
+                  background: 'rgba(255,255,255,0.1)',
+                  border: 'none',
+                  borderRadius: '8px',
+                  cursor: 'pointer',
+                }}
               >
-                <Maximize2 className="w-4 h-4" />
+                <Maximize2 style={{ width: '16px', height: '16px' }} />
                 Expand
               </button>
             </div>
-            <div className="bg-bg-secondary rounded-lg p-6 mb-4 max-h-96 overflow-y-auto whitespace-pre-wrap text-text-primary text-sm leading-relaxed">
+            <div style={{
+              background: '#f5f5f5',
+              borderRadius: '8px',
+              padding: '16px',
+              marginBottom: '16px',
+              maxHeight: '400px',
+              overflowY: 'auto',
+              whiteSpace: 'pre-wrap',
+              color: '#000',
+              fontSize: '13px',
+              lineHeight: 1.6,
+            }}>
               {taskResult?.result || 'Processing...'}
             </div>
           </div>
@@ -301,7 +347,7 @@ export default function ExecutingPage() {
           />
 
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '12px' }}>
             <button
               onClick={() => {
                 const element = document.createElement('a');
@@ -312,9 +358,22 @@ export default function ExecutingPage() {
                 element.click();
                 document.body.removeChild(element);
               }}
-              className="flex items-center justify-center gap-2 flex-1 px-6 py-3 bg-accent text-white rounded-lg font-semibold hover:bg-opacity-90 transition-all"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '12px 20px',
+                background: 'rgba(255,255,255,0.2)',
+                border: '1px solid rgba(255,255,255,0.2)',
+                borderRadius: '8px',
+                color: '#ffffff',
+                fontWeight: 600,
+                cursor: 'pointer',
+                fontSize: '14px',
+              }}
             >
-              <Download className="w-5 h-5" />
+              <Download style={{ width: '18px', height: '18px' }} />
               Download
             </button>
             <button
@@ -323,21 +382,60 @@ export default function ExecutingPage() {
                 setCopied(true);
                 setTimeout(() => setCopied(false), 2000);
               }}
-              className={`flex items-center justify-center gap-2 flex-1 px-6 py-3 rounded-lg font-semibold transition-all ${
-                copied
-                  ? 'bg-success text-white border-success'
-                  : 'border border-border-light text-text-primary hover:bg-bg-secondary'
-              }`}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '12px 20px',
+                background: copied ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255,255,255,0.1)',
+                border: `1px solid ${copied ? 'rgba(16, 185, 129, 0.5)' : 'rgba(255,255,255,0.2)'}`,
+                borderRadius: '8px',
+                color: copied ? '#10b981' : '#ffffff',
+                fontWeight: 600,
+                cursor: 'pointer',
+                fontSize: '14px',
+              }}
             >
-              <Copy className="w-5 h-5" />
+              <Copy style={{ width: '18px', height: '18px' }} />
               {copied ? '✓ Copied!' : 'Copy'}
             </button>
-            <button className="flex items-center justify-center gap-2 flex-1 px-6 py-3 border border-border-light text-text-primary rounded-lg font-semibold hover:bg-bg-secondary transition-all">
-              <Share2 className="w-5 h-5" />
+            <button
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '12px 20px',
+                background: 'rgba(255,255,255,0.1)',
+                border: '1px solid rgba(255,255,255,0.2)',
+                borderRadius: '8px',
+                color: '#ffffff',
+                fontWeight: 600,
+                cursor: 'pointer',
+                fontSize: '14px',
+              }}
+            >
+              <Share2 style={{ width: '18px', height: '18px' }} />
               Share
             </button>
-            <button className="flex items-center justify-center gap-2 flex-1 px-6 py-3 border border-border-light text-text-primary rounded-lg font-semibold hover:bg-bg-secondary transition-all">
-              <Save className="w-5 h-5" />
+            <button
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                padding: '12px 20px',
+                background: 'rgba(255,255,255,0.1)',
+                border: '1px solid rgba(255,255,255,0.2)',
+                borderRadius: '8px',
+                color: '#ffffff',
+                fontWeight: 600,
+                cursor: 'pointer',
+                fontSize: '14px',
+              }}
+            >
+              <Save style={{ width: '18px', height: '18px' }} />
               Save
             </button>
           </div>
@@ -345,12 +443,31 @@ export default function ExecutingPage() {
           {/* New Task Button */}
           <Link
             href="/dashboard/new-task"
-            className="block w-full px-6 py-3 text-center bg-bg-secondary text-text-primary rounded-lg font-semibold hover:bg-border-light transition-all"
+            style={{
+              display: 'block',
+              width: '100%',
+              padding: '12px 20px',
+              textAlign: 'center',
+              background: 'rgba(0,0,0,0.35)',
+              color: '#ffffff',
+              borderRadius: '8px',
+              fontWeight: 600,
+              textDecoration: 'none',
+              fontSize: '14px',
+              cursor: 'pointer',
+            }}
           >
             Create Another Task
           </Link>
         </div>
       )}
+
+      <style>{`
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
     </div>
   );
 }
