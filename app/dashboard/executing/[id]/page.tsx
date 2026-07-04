@@ -71,6 +71,8 @@ interface TaskResult {
 
 type ConfidenceLevel = 'High' | 'Medium' | 'Low';
 
+type RefinementType = 'shorter' | 'longer' | 'formal' | 'casual' | 'clarify';
+
 export default function ExecutingPage() {
   const [currentSteps, setCurrentSteps] = useState(steps);
   const [isCompleted, setIsCompleted] = useState(false);
@@ -78,12 +80,16 @@ export default function ExecutingPage() {
   const [copied, setCopied] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [progress, setProgress] = useState(28);
+  const [isRefining, setIsRefining] = useState(false);
+  const [originalResult, setOriginalResult] = useState<string | null>(null);
 
   useEffect(() => {
     const stored = sessionStorage.getItem('taskResult');
     if (stored) {
       try {
-        setTaskResult(JSON.parse(stored));
+        const parsed = JSON.parse(stored);
+        setTaskResult(parsed);
+        setOriginalResult(parsed.result);
       } catch (e) {
         console.error('Failed to parse task result');
       }
@@ -191,6 +197,40 @@ export default function ExecutingPage() {
         return { bg: 'rgba(245, 158, 11, 0.1)', border: 'rgba(245, 158, 11, 0.3)', text: '#f59e0b' };
       case 'Low':
         return { bg: 'rgba(239, 68, 68, 0.1)', border: 'rgba(239, 68, 68, 0.3)', text: '#ef4444' };
+    }
+  };
+
+  const handleRefine = async (refinementType: RefinementType) => {
+    if (!taskResult) return;
+
+    setIsRefining(true);
+    try {
+      const response = await fetch('/api/refine-result', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          result: taskResult.result,
+          goal: taskResult.goal,
+          refinementType,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to refine result');
+      }
+
+      const data = await response.json();
+      const updatedResult: TaskResult = {
+        ...taskResult,
+        result: data.result,
+      };
+      setTaskResult(updatedResult);
+      sessionStorage.setItem('taskResult', JSON.stringify(updatedResult));
+    } catch (error) {
+      console.error('Refinement error:', error);
+      alert('Failed to refine result. Please try again.');
+    } finally {
+      setIsRefining(false);
     }
   };
 
@@ -441,8 +481,122 @@ export default function ExecutingPage() {
               color: '#000',
               fontSize: '13px',
               lineHeight: 1.6,
+              opacity: isRefining ? 0.5 : 1,
+              transition: 'opacity 0.2s',
             }}>
-              {taskResult?.result || 'Processing...'}
+              {isRefining ? 'Refining...' : (taskResult?.result || 'Processing...')}
+            </div>
+
+            {/* Quick Refine Buttons */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <button
+                onClick={() => handleRefine('shorter')}
+                disabled={isRefining}
+                style={{
+                  padding: '8px 12px',
+                  fontSize: '12px',
+                  background: isRefining ? 'rgba(0,0,0,0.05)' : 'rgba(0,0,0,0.02)',
+                  border: '1px solid rgba(0,0,0,0.1)',
+                  borderRadius: '6px',
+                  color: '#000',
+                  cursor: isRefining ? 'not-allowed' : 'pointer',
+                  fontWeight: 500,
+                  opacity: isRefining ? 0.5 : 1,
+                }}
+              >
+                ↓ Shorter
+              </button>
+              <button
+                onClick={() => handleRefine('longer')}
+                disabled={isRefining}
+                style={{
+                  padding: '8px 12px',
+                  fontSize: '12px',
+                  background: isRefining ? 'rgba(0,0,0,0.05)' : 'rgba(0,0,0,0.02)',
+                  border: '1px solid rgba(0,0,0,0.1)',
+                  borderRadius: '6px',
+                  color: '#000',
+                  cursor: isRefining ? 'not-allowed' : 'pointer',
+                  fontWeight: 500,
+                  opacity: isRefining ? 0.5 : 1,
+                }}
+              >
+                ↑ Longer
+              </button>
+              <button
+                onClick={() => handleRefine('formal')}
+                disabled={isRefining}
+                style={{
+                  padding: '8px 12px',
+                  fontSize: '12px',
+                  background: isRefining ? 'rgba(0,0,0,0.05)' : 'rgba(0,0,0,0.02)',
+                  border: '1px solid rgba(0,0,0,0.1)',
+                  borderRadius: '6px',
+                  color: '#000',
+                  cursor: isRefining ? 'not-allowed' : 'pointer',
+                  fontWeight: 500,
+                  opacity: isRefining ? 0.5 : 1,
+                }}
+              >
+                Formal
+              </button>
+              <button
+                onClick={() => handleRefine('casual')}
+                disabled={isRefining}
+                style={{
+                  padding: '8px 12px',
+                  fontSize: '12px',
+                  background: isRefining ? 'rgba(0,0,0,0.05)' : 'rgba(0,0,0,0.02)',
+                  border: '1px solid rgba(0,0,0,0.1)',
+                  borderRadius: '6px',
+                  color: '#000',
+                  cursor: isRefining ? 'not-allowed' : 'pointer',
+                  fontWeight: 500,
+                  opacity: isRefining ? 0.5 : 1,
+                }}
+              >
+                Casual
+              </button>
+              <button
+                onClick={() => handleRefine('clarify')}
+                disabled={isRefining}
+                style={{
+                  padding: '8px 12px',
+                  fontSize: '12px',
+                  background: isRefining ? 'rgba(0,0,0,0.05)' : 'rgba(0,0,0,0.02)',
+                  border: '1px solid rgba(0,0,0,0.1)',
+                  borderRadius: '6px',
+                  color: '#000',
+                  cursor: isRefining ? 'not-allowed' : 'pointer',
+                  fontWeight: 500,
+                  opacity: isRefining ? 0.5 : 1,
+                }}
+              >
+                Clarify
+              </button>
+              {originalResult && taskResult?.result !== originalResult && (
+                <button
+                  onClick={() => {
+                    if (!taskResult) return;
+                    const undoneResult: TaskResult = { ...taskResult, result: originalResult };
+                    setTaskResult(undoneResult);
+                    sessionStorage.setItem('taskResult', JSON.stringify(undoneResult));
+                  }}
+                  style={{
+                    padding: '8px 12px',
+                    fontSize: '12px',
+                    background: 'rgba(239, 68, 68, 0.05)',
+                    border: '1px solid rgba(239, 68, 68, 0.2)',
+                    borderRadius: '6px',
+                    color: '#dc2626',
+                    cursor: 'pointer',
+                    fontWeight: 500,
+                    marginLeft: 'auto',
+                  }}
+                >
+                  ↶ Undo
+                </button>
+              )}
             </div>
           </div>
 
