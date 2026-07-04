@@ -17,7 +17,7 @@ const templates = [
   {
     id: '1',
     name: 'Business Plan',
-    description: 'Create a comprehensive business plan with market analysis and financials.',
+    description: 'Executive summary, market analysis, financials, and 3-year projections ready to present.',
     icon: Briefcase,
     category: 'Business',
     prompt: 'Create a detailed business plan including executive summary, market analysis, competitive landscape, revenue model, and financial projections for the next 3 years.',
@@ -25,7 +25,7 @@ const templates = [
   {
     id: '2',
     name: 'Landing Page',
-    description: 'Build a high-converting landing page with copy and design recommendations.',
+    description: 'Complete page copy with headline, benefits, social proof, and CTA. Includes design notes.',
     icon: Globe,
     category: 'Design',
     prompt: 'Design a high-converting landing page with compelling headline, value proposition, benefits, features, social proof, call-to-action, and design recommendations.',
@@ -33,7 +33,7 @@ const templates = [
   {
     id: '3',
     name: 'Sales Email Sequence',
-    description: 'Generate a series of persuasive sales emails with subject lines.',
+    description: '5 ready-to-send emails with subject lines. Hook, value prop, proof, and close.',
     icon: Mail,
     category: 'Sales',
     prompt: 'Create a 5-email sales sequence with subject lines, body copy, and call-to-action for a B2B SaaS product. Include hook, value prop, social proof, objection handling, and close.',
@@ -41,7 +41,7 @@ const templates = [
   {
     id: '4',
     name: 'Research Report',
-    description: 'Produce an in-depth market or competitor research report with citations.',
+    description: 'Market trends, top competitors, sizing, growth, and actionable recommendations.',
     icon: BarChart3,
     category: 'Research',
     prompt: 'Write a comprehensive research report analyzing market trends, top competitors, market size, growth potential, and key insights with actionable recommendations.',
@@ -49,7 +49,7 @@ const templates = [
   {
     id: '5',
     name: 'Study Guide',
-    description: 'Create a comprehensive study guide with summaries and practice questions.',
+    description: 'Key concepts, summaries, diagrams, and practice questions with answers.',
     icon: BookOpen,
     category: 'Education',
     prompt: 'Create a study guide with key concepts, detailed explanations, diagrams/charts, practice questions, and answers for comprehensive understanding.',
@@ -57,7 +57,7 @@ const templates = [
   {
     id: '6',
     name: 'Marketing Strategy',
-    description: 'Develop a full marketing strategy with channels, messaging, and KPIs.',
+    description: '6-month plan with target audience, channels, campaigns, calendar, and KPIs.',
     icon: Lightbulb,
     category: 'Marketing',
     prompt: 'Develop a 6-month marketing strategy including target audience, positioning, marketing channels, campaign ideas, content calendar, metrics, and budget allocation.',
@@ -65,7 +65,7 @@ const templates = [
   {
     id: '7',
     name: 'Product Requirements',
-    description: 'Write detailed PRD with user stories, acceptance criteria, and mockups.',
+    description: 'PRD with vision, personas, user stories, acceptance criteria, and features.',
     icon: FileText,
     category: 'Product',
     prompt: 'Write a Product Requirements Document (PRD) including product vision, user personas, user stories with acceptance criteria, features, technical requirements, and success metrics.',
@@ -73,7 +73,7 @@ const templates = [
   {
     id: '8',
     name: 'Investor Pitch',
-    description: 'Create a compelling pitch deck with financial projections.',
+    description: 'Problem, solution, market, business model, traction, and financial projections.',
     icon: Sparkles,
     category: 'Business',
     prompt: 'Create a compelling investor pitch including problem statement, solution, market opportunity, business model, traction, team, financial projections, and ask.',

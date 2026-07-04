@@ -17,12 +17,12 @@ const goalTypes = [
 ];
 
 const exampleGoals = [
-  'Build a landing page for my startup',
-  'Create a marketing strategy for Q2',
-  'Research top 10 competitors',
-  'Generate a business plan',
-  'Write a sales email sequence',
-  'Design a product mockup',
+  'Create a landing page copy for an AI scheduling assistant targeting small businesses',
+  'Write a 5-email cold outreach sequence for a B2B SaaS product launching in Q3',
+  'Analyze the top 5 competitors in the meal-prep delivery space and their positioning',
+  'Build a financial projection model for a pre-seed fintech startup',
+  'Design a product roadmap for a mobile fitness app with 10k early users',
+  'Create a social media strategy for a sustainable fashion brand with $50k monthly budget',
 ];
 
 interface ClarifyingQuestion {
@@ -158,10 +158,10 @@ export default function NewTaskPage() {
       {/* Header */}
       <div style={{ marginBottom: '48px' }}>
         <h1 style={{ fontSize: '48px', fontWeight: 700, color: '#ffffff', marginBottom: '8px' }}>
-          What would you like accomplished?
+          What do you need done?
         </h1>
         <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.6 }}>
-          Describe your goal in plain English. OneShot will handle the rest.
+          Be specific about what you're building, who it's for, and what success looks like. The more context, the better the result.
         </p>
       </div>
 
@@ -278,7 +278,7 @@ export default function NewTaskPage() {
           <textarea
             value={goal}
             onChange={(e) => setGoal(e.target.value)}
-            placeholder="Describe what you need..."
+            placeholder="Example: Create a landing page for a B2B SaaS tool that helps agencies manage client projects. Target audience: project managers at mid-size agencies. Key benefits to highlight: time savings, team collaboration, real-time reporting."
             style={{
               width: '100%',
               padding: '16px 20px',
@@ -296,7 +296,7 @@ export default function NewTaskPage() {
 
           {/* Examples */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.65)', fontWeight: 500 }}>Try one of these:</p>
+            <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.65)', fontWeight: 500 }}>Start with an example, then customize:</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px' }}>
               {exampleGoals.map((example, idx) => (
                 <button
