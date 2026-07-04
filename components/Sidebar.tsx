@@ -62,7 +62,7 @@ export default function Sidebar() {
                 onClick={() => setOpen(false)}
                 className={`flex items-center gap-3 px-4 py-3 rounded-lg font-medium transition-colors ${
                   active
-                    ? 'bg-accent text-white'
+                    ? 'bg-white text-black'
                     : 'text-text-secondary hover:text-text-primary hover:bg-bg-primary'
                 }`}
               >
