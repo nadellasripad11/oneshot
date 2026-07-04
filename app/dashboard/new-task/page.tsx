@@ -99,8 +99,9 @@ export default function NewTaskPage() {
       setShowClarification(true);
     } catch (err) {
       console.error('Error generating questions:', err);
-      setError('Failed to generate clarifying questions. Proceeding without clarification.');
-      submitTask();
+      setError('Could not generate questions. You can still execute or try again.');
+      setIsLoadingQuestions(false);
+      // Don't auto-submit, let user decide
     } finally {
       setIsLoadingQuestions(false);
     }

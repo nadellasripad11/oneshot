@@ -11,6 +11,7 @@ export async function POST(request: Request) {
 
     const apiKey = process.env.GROK_API_KEY;
     if (!apiKey) {
+      console.error('GROK_API_KEY not found in environment');
       return Response.json(
         { error: 'Grok API key not configured' },
         { status: 500 }
@@ -49,10 +50,10 @@ Return ONLY the questions, nothing else. One question per line.`;
     });
 
     if (!response.ok) {
-      const error = await response.text();
-      console.error('Grok API error:', error);
+      const errorText = await response.text();
+      console.error('Grok API error:', response.status, errorText);
       return Response.json(
-        { error: 'Failed to generate clarifying questions' },
+        { error: `Grok API error: ${response.status}` },
         { status: response.status }
       );
     }
