@@ -84,11 +84,12 @@ export default function NewTaskPage() {
         }),
       });
 
+      const data = await response.json();
+
       if (!response.ok) {
-        throw new Error('Failed to generate clarifying questions');
+        throw new Error(data.error || 'Failed to generate clarifying questions');
       }
 
-      const data = await response.json();
       setClarifyingQuestions(
         data.questions.map((q: string, idx: number) => ({
           id: `q${idx}`,
@@ -100,7 +101,7 @@ export default function NewTaskPage() {
     } catch (err) {
       console.error('Error generating questions:', err);
       const errorMsg = err instanceof Error ? err.message : 'Unknown error';
-      setError(`Could not generate questions: ${errorMsg}`);
+      setError(`Clarification issue: ${errorMsg}`);
       setIsLoadingQuestions(false);
       // Don't auto-submit, let user decide
     } finally {
