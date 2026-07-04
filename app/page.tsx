@@ -1,164 +1,492 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Sparkles } from 'lucide-react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import { ArrowRight } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-bg-primary text-text-primary">
-      <Header />
+    <div style={{ background: '#000' }}>
+      {/* ──── Hero Section ──── */}
+      <section
+        style={{
+          minHeight: '100svh',
+          position: 'relative',
+          display: 'flex',
+          flexDirection: 'column',
+          background: '#000',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Dark overlay */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.3)',
+            zIndex: 1,
+          }}
+        />
 
-      {/* Hero Section - Premium & Minimal */}
-      <section className="px-4 sm:px-6 lg:px-8 py-24 sm:py-32 max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          {/* Left: Text */}
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <h1 className="text-5xl sm:text-6xl font-bold leading-tight">
-                Describe what you need.
-                <br />
-                <span className="text-accent">Get professional results.</span>
-              </h1>
-              <p className="text-xl text-text-secondary max-w-lg">
-                No prompt engineering. No retries. No "let me regenerate that." Just describe your goal and OneShot handles everything.
-              </p>
-            </div>
+        {/* Top Navigation */}
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 2,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            padding: '32px 40px 0',
+            flexShrink: 0,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 600,
+              letterSpacing: '0.12em',
+              color: 'rgba(255,255,255,0.3)',
+              textTransform: 'uppercase',
+            }}
+          >
+            OneShot
+          </span>
 
-            <div className="flex gap-4">
-              <Link
-                href="/dashboard"
-                className="px-8 py-3 bg-accent text-bg-primary font-semibold rounded-lg hover:bg-opacity-90 transition-all flex items-center gap-2"
+          <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
+            <Link
+              href="/#how-it-works"
+              style={{
+                fontSize: 13,
+                color: 'rgba(255,255,255,0.35)',
+                textDecoration: 'none',
+                letterSpacing: '0.02em',
+              }}
+            >
+              How it works
+            </Link>
+            <Link
+              href="/dashboard"
+              style={{
+                fontSize: 13,
+                color: '#fff',
+                border: '1px solid rgba(255,255,255,0.2)',
+                borderRadius: 99,
+                padding: '8px 22px',
+                textDecoration: 'none',
+                letterSpacing: '0.02em',
+              }}
+            >
+              Start →
+            </Link>
+          </div>
+        </div>
+
+        {/* Hero Content */}
+        <div
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 2,
+            padding: '0 40px',
+          }}
+        >
+          <div style={{ textAlign: 'center', maxWidth: 'min(900px, 90vw)' }}>
+            <h1
+              style={{
+                fontSize: 'clamp(48px, 11vw, 120px)',
+                fontWeight: 700,
+                lineHeight: 1,
+                letterSpacing: '-0.03em',
+                margin: '0 0 16px',
+                color: '#fff',
+              }}
+            >
+              Describe<br />
+              what you need.
+            </h1>
+
+            <p
+              style={{
+                fontSize: 'clamp(40px, 9vw, 100px)',
+                fontWeight: 400,
+                fontStyle: 'italic',
+                lineHeight: 1,
+                letterSpacing: '-0.02em',
+                margin: '0 0 32px',
+                color: '#fff',
+              }}
+            >
+              Get results instantly.
+            </p>
+
+            <p
+              style={{
+                fontSize: 'clamp(14px, 2vw, 16px)',
+                color: 'rgba(255,255,255,0.5)',
+                margin: 0,
+                lineHeight: 1.7,
+                letterSpacing: '0.02em',
+                maxWidth: 500,
+                marginLeft: 'auto',
+                marginRight: 'auto',
+              }}
+            >
+              No tweaking. No retries. No friction. Just describe your goal and OneShot handles everything.
+            </p>
+          </div>
+        </div>
+
+        {/* Footer Text */}
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 2,
+            display: 'flex',
+            justifyContent: 'flex-end',
+            padding: '0 40px 28px',
+            flexShrink: 0,
+          }}
+        >
+          <div style={{ display: 'flex', gap: 24 }}>
+            <a
+              href="#"
+              style={{
+                fontSize: 11,
+                color: 'rgba(255,255,255,0.18)',
+                textDecoration: 'none',
+                letterSpacing: '0.06em',
+              }}
+            >
+              Privacy
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ──── Main Content ──── */}
+      <main style={{ background: '#000' }}>
+        {/* Try it now */}
+        <section
+          style={{
+            maxWidth: 1080,
+            margin: '0 auto',
+            padding: '96px 40px',
+            borderBottom: '1px solid rgba(255,255,255,0.06)',
+          }}
+        >
+          <p
+            style={{
+              fontSize: 11,
+              fontWeight: 600,
+              letterSpacing: '0.12em',
+              color: 'rgba(255,255,255,0.2)',
+              textTransform: 'uppercase',
+              margin: '0 0 28px',
+            }}
+          >
+            Try it now
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              gap: 12,
+              maxWidth: 600,
+            }}
+          >
+            <input
+              type="text"
+              placeholder="What do you need?"
+              style={{
+                flex: 1,
+                padding: '14px 20px',
+                background: 'rgba(0,0,0,0.5)',
+                border: '1px solid rgba(255,255,255,0.12)',
+                borderRadius: '8px',
+                color: '#fff',
+                fontSize: '14px',
+              }}
+            />
+            <Link
+              href="/dashboard/new-task"
+              style={{
+                padding: '14px 28px',
+                background: 'rgba(255,255,255,0.1)',
+                border: '1px solid rgba(255,255,255,0.2)',
+                borderRadius: '8px',
+                color: '#fff',
+                fontSize: '14px',
+                fontWeight: 600,
+                textDecoration: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Start
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+          <p style={{ marginTop: 16, fontSize: 12, color: 'rgba(255,255,255,0.18)', letterSpacing: '0.04em' }}>
+            Free · No account · Results in seconds
+          </p>
+        </section>
+
+        {/* Features */}
+        <section
+          style={{
+            maxWidth: 1080,
+            margin: '0 auto',
+            padding: '96px 40px',
+            borderBottom: '1px solid rgba(255,255,255,0.06)',
+          }}
+        >
+          <h2
+            style={{
+              fontSize: 'clamp(32px, 4.5vw, 60px)',
+              fontWeight: 400,
+              letterSpacing: '-0.025em',
+              margin: '0 0 80px',
+              lineHeight: 0.95,
+              color: '#fff',
+              fontStyle: 'italic',
+            }}
+          >
+            One prompt.<br />
+            Professional results.
+          </h2>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: 24,
+            }}
+          >
+            {[
+              { n: '01', title: '8 Templates', desc: 'Business plans, landing pages, email sequences, and more. Pre-built workflows for common tasks.' },
+              { n: '02', title: 'Smart AI', desc: 'Advanced prompting behind the scenes. You just describe what you need, we handle the complexity.' },
+              { n: '03', title: 'Fast Results', desc: 'Get professional output in seconds. No waiting, no retries, no tweaking required.' },
+              { n: '04', title: 'Save & Share', desc: 'Store your work, download as files, or share with others. Your results, your way.' },
+            ].map(({ n, title, desc }) => (
+              <div
+                key={n}
+                style={{
+                  border: '1px solid rgba(255,255,255,0.12)',
+                  borderRadius: '14px',
+                  padding: '32px',
+                  backgroundColor: 'rgba(0,0,0,0.35)',
+                  backdropFilter: 'blur(8px)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  minHeight: '260px',
+                }}
               >
-                Try It Now <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href="https://github.com/nadellasripad11/oneshot"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-8 py-3 border border-border-light text-text-primary font-semibold rounded-lg hover:bg-border-light transition-all"
-              >
-                View Code
-              </a>
-            </div>
+                <span
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 600,
+                    color: 'rgba(255,255,255,0.4)',
+                    fontFamily: 'monospace',
+                    letterSpacing: '0.1em',
+                    marginBottom: '16px',
+                  }}
+                >
+                  {n}
+                </span>
+                <p style={{ fontSize: 16, fontWeight: 700, color: '#ffffff', margin: '0 0 16px', letterSpacing: '-0.01em', lineHeight: 1.3 }}>
+                  {title}
+                </p>
+                <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.65)', margin: 0, lineHeight: 1.7, letterSpacing: '0.01em', flex: 1 }}>
+                  {desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-            {/* Stats */}
-            <div className="flex gap-8 pt-8 border-t border-border-light">
-              <div>
-                <div className="text-2xl font-bold text-accent">0s</div>
-                <div className="text-sm text-text-secondary">Setup time</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-accent">10x</div>
-                <div className="text-sm text-text-secondary">Faster than prompting</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-accent">∞</div>
-                <div className="text-sm text-text-secondary">Possibilities</div>
-              </div>
-            </div>
+        {/* How it works */}
+        <section
+          id="how-it-works"
+          style={{
+            maxWidth: 1080,
+            margin: '0 auto',
+            padding: '96px 40px',
+            borderBottom: '1px solid rgba(255,255,255,0.06)',
+          }}
+        >
+          <div style={{ textAlign: 'center', marginBottom: '80px' }}>
+            <p
+              style={{
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: '0.12em',
+                color: 'rgba(255,255,255,0.2)',
+                textTransform: 'uppercase',
+                margin: '0 0 20px',
+              }}
+            >
+              How it works
+            </p>
+            <h2
+              style={{
+                fontSize: 'clamp(28px, 3.5vw, 48px)',
+                fontWeight: 400,
+                letterSpacing: '-0.025em',
+                margin: 0,
+                lineHeight: 1.05,
+                color: '#fff',
+                fontStyle: 'italic',
+              }}
+            >
+              Describe what you need.<br />
+              Get professional results.
+            </h2>
           </div>
 
-          {/* Right: Visual - Dashboard Preview */}
-          <div className="relative">
-            <div className="bg-border-light rounded-lg p-1">
-              <div className="bg-bg-secondary rounded-lg p-6 space-y-4">
-                <div className="space-y-2">
-                  <div className="h-3 bg-border-light rounded w-1/3"></div>
-                  <div className="h-2 bg-border-light rounded w-full"></div>
-                  <div className="h-2 bg-border-light rounded w-5/6"></div>
-                </div>
-                <div className="space-y-3 pt-4">
-                  <div className="h-12 bg-accent/20 rounded"></div>
-                  <div className="h-12 bg-accent/20 rounded"></div>
-                  <div className="h-12 bg-accent/20 rounded"></div>
-                </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, maxWidth: '800px', margin: '0 auto' }}>
+            {[
+              { n: '01', title: 'Type your idea', desc: 'Describe what you need in plain English. No special prompts, no technical jargon.' },
+              { n: '02', title: 'AI executes', desc: 'Our system optimizes prompts, manages complexity, and generates your results.' },
+              { n: '03', title: 'Download & use', desc: 'Get professional output ready to use. Modify it, share it, or build on it.' },
+            ].map(({ n, title, desc }) => (
+              <div
+                key={n}
+                style={{
+                  border: '1px solid rgba(255,255,255,0.12)',
+                  borderRadius: '14px',
+                  padding: '24px',
+                  backgroundColor: 'rgba(0,0,0,0.35)',
+                  backdropFilter: 'blur(8px)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  textAlign: 'center',
+                  aspectRatio: '1',
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 600,
+                    color: 'rgba(255,255,255,0.4)',
+                    fontFamily: 'monospace',
+                    letterSpacing: '0.1em',
+                    marginBottom: '12px',
+                  }}
+                >
+                  {n}
+                </span>
+                <p style={{ fontSize: 15, fontWeight: 700, margin: '0 0 12px', color: '#fff', letterSpacing: '-0.01em', lineHeight: 1.3 }}>
+                  {title}
+                </p>
+                <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.65)', margin: 0, lineHeight: 1.6, letterSpacing: '0.01em', flex: 1 }}>
+                  {desc}
+                </p>
               </div>
-            </div>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* How It Works */}
-      <section className="px-4 sm:px-6 lg:px-8 py-20 max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-16">How it works</h2>
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            { num: '1', title: 'Describe', desc: 'Tell OneShot what you need in plain English' },
-            { num: '2', title: 'Execute', desc: 'AI handles all the work—prompts, retries, optimization' },
-            { num: '3', title: 'Deliver', desc: 'Get professional results ready to use immediately' },
-          ].map((item, idx) => (
-            <div key={idx} className="space-y-3">
-              <div className="text-3xl font-bold text-accent">{item.num}</div>
-              <h3 className="text-xl font-semibold">{item.title}</h3>
-              <p className="text-text-secondary">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* What You Can Build */}
-      <section className="px-4 sm:px-6 lg:px-8 py-20 max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-16">What you can build</h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          {[
-            'Business plans & strategies',
-            'Landing pages & websites',
-            'Marketing campaigns & copy',
-            'Research & competitor analysis',
-            'Sales emails & sequences',
-            'Product mockups & designs',
-            'Code & technical docs',
-            'Study guides & learning materials',
-          ].map((item, idx) => (
-            <div key={idx} className="p-4 border border-border-light rounded-lg hover:border-accent transition-colors">
-              <div className="flex items-center gap-3">
-                <Sparkles className="w-5 h-5 text-accent flex-shrink-0" />
-                <span className="text-text-primary">{item}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Features Grid */}
-      <section className="px-4 sm:px-6 lg:px-8 py-20 max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-16">Features</h2>
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            { title: 'No Setup', desc: 'Start immediately. No login, no credit card, no friction.' },
-            { title: '8 Templates', desc: 'Pre-built workflows for business, design, writing, and more.' },
-            { title: 'Keyboard Shortcuts', desc: 'Press Cmd+K to jump to task creation from anywhere.' },
-            { title: 'Progress Tracking', desc: 'See live % progress as your task executes in real-time.' },
-            { title: 'Save & Download', desc: 'Keep results saved automatically or download as files.' },
-            { title: 'Customizable', desc: 'Adjust creativity, quality, speed, and output format.' },
-          ].map((feature, idx) => (
-            <div key={idx} className="space-y-3 pb-6 border-b border-border-light">
-              <h3 className="font-semibold text-lg">{feature.title}</h3>
-              <p className="text-text-secondary text-sm">{feature.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-24 max-w-6xl mx-auto text-center">
-        <div className="space-y-6">
-          <h2 className="text-4xl font-bold">Ready to stop prompting?</h2>
-          <p className="text-xl text-text-secondary max-w-2xl mx-auto">
-            Start delegating. OneShot handles the rest.
+        {/* CTA */}
+        <section style={{ maxWidth: 1080, margin: '0 auto', padding: '120px 40px 100px' }}>
+          <h2
+            style={{
+              fontSize: 'clamp(40px, 6vw, 80px)',
+              fontWeight: 400,
+              letterSpacing: '-0.03em',
+              margin: '0 0 20px',
+              lineHeight: 0.95,
+              color: '#fff',
+            }}
+          >
+            Start building<br />
+            <em style={{ fontStyle: 'italic', color: 'rgba(255,255,255,0.4)' }}>right now.</em>
+          </h2>
+          <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.2)', margin: '0 0 44px', letterSpacing: '0.04em' }}>
+            No account. No credit card. No friction.
           </p>
           <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-bg-primary font-semibold rounded-lg hover:bg-opacity-90 transition-all text-lg"
+            href="/dashboard/new-task"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '12px 28px',
+              borderRadius: 99,
+              border: '1px solid rgba(255,255,255,0.2)',
+              color: '#fff',
+              fontSize: 13,
+              fontWeight: 500,
+              textDecoration: 'none',
+              letterSpacing: '0.04em',
+            }}
           >
-            Try OneShot Now <ArrowRight className="w-5 h-5" />
+            Start now →
           </Link>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      <Footer />
+      {/* Footer */}
+      <footer
+        style={{
+          background: '#000',
+          borderTop: '1px solid rgba(255,255,255,0.06)',
+          padding: '28px 40px',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: 1080,
+            margin: '0 auto',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 16,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 600,
+              letterSpacing: '0.1em',
+              color: 'rgba(255,255,255,0.2)',
+              textTransform: 'uppercase',
+            }}
+          >
+            OneShot
+          </span>
+          <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap' }}>
+            {[
+              { label: 'Dashboard', href: '/dashboard' },
+              { label: 'Templates', href: '/dashboard/templates' },
+              { label: 'GitHub', href: 'https://github.com/nadellasripad11/oneshot' },
+            ].map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                style={{
+                  fontSize: 12,
+                  color: 'rgba(255,255,255,0.2)',
+                  textDecoration: 'none',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+          <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.1)', margin: 0, letterSpacing: '0.04em' }}>
+            © 2025 Sripad Nadella
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

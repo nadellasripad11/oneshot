@@ -9,21 +9,21 @@ const config: Config = {
     extend: {
       colors: {
         bg: {
-          primary: '#0F0E0C',
-          secondary: '#1a1815',
-          card: '#161411',
+          primary: '#000',
+          secondary: 'rgba(0,0,0,0.35)',
+          card: 'rgba(0,0,0,0.5)',
         },
         text: {
-          primary: '#F5F1E8',
-          secondary: '#A89968',
+          primary: '#ffffff',
+          secondary: 'rgba(255,255,255,0.65)',
         },
         border: {
-          light: '#2D2620',
+          light: 'rgba(255,255,255,0.12)',
         },
-        accent: '#D4AF37',
-        success: '#6EE7B7',
-        warning: '#FBBF24',
-        error: '#F87171',
+        accent: '#ffffff',
+        success: '#10b981',
+        warning: '#f59e0b',
+        error: '#ef4444',
       },
       fontFamily: {
         sans: ['system-ui', '-apple-system', 'sans-serif'],
