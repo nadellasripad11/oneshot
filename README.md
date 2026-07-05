@@ -107,7 +107,7 @@ open localhost:3000. it works immediately.
 
 me, [sripad nadella](https://sripadnadella.com). i'm a cs student who got tired of prompt engineering and built a tool that actually solves it.
 
-used claude for brainstorming and debugging help. i built the actual app, wired it all together, and shipped it. pretty straightforward story.
+used claude for brainstorming the product idea and some debugging help. i built all the components, set up the design system, wired everything together, deployed it, wrote the readme. claude helped me think through architecture decisions and catch some bugs, but the actual execution and shipping was all me. pretty happy with how it turned out honestly.
 
 ## license
 

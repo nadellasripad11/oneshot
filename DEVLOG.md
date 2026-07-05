@@ -2,41 +2,45 @@
 
 ## how oneshot went from idea to live product
 
-basically, i got tired of fighting with prompts. you write one, it's close but not quite right. tweak it. regenerate. waste credits. spend an hour for one decent output.
+i was stuck in prompt engineering hell. write a prompt → it's close but not right → tweak it → regenerate → waste credits → waste time. just to get one decent output.
 
-so i built something that just takes your goal and gives you results. no tweaking. no pain.
+so i built something that takes your goal and gives you results. no tweaking. no pain.
 
-## session 1 (27 mins) - get it working
+## session 1: get it working (27 mins)
 
-- wired up gemini api (switched to 2.5-flash, way better)
-- task execution routing (next.js client-side navigation is weird until you get it)
+- wired up gemini 2.5 flash api (switched from 1.5, much better)
+- figured out next.js client-side navigation routing (not intuitive at first)
 - deployed to vercel
-- copy button, download, everything works
+- copy button, download button, everything works
 - real results from real ai
 
-no placeholders. no fake data.
+no placeholders. no fake data. just real.
 
-## session 2 (15 mins) - make it real
+## session 2: make it real (15 mins)
 
-- added supabase so tasks don't disappear
-- rate limiting (5 per minute per ip, clean errors)
-- 8 templates that actually work (business plan, landing page, marketing strategy, research, study guide, product requirements, sales emails, investor pitch)
-- keyboard shortcut (Cmd+K) because power users deserve fast access
+- added supabase so tasks don't disappear on refresh
+- rate limiting (5 per minute per ip, clean error messages)
+- 8 templates that actually work (business plan, landing page, marketing strategy, research report, study guide, product requirements, sales emails, investor pitch)
+- keyboard shortcut Cmd+K because power users deserve fast access
 - full-screen result modal so you can actually read long outputs
-- settings persistence with localStorage
+- settings persist to localStorage
 - all pages pull real data from the database
 
-if the database isn't set up, everything still works. graceful degradation.
+if database isn't set up, everything still works. graceful degradation.
+
+## session 3-6: ux obsession (3 days)
+
+redesigned the entire dashboard to match a premium aesthetic (black/white/glassmorphism). fixed every text visibility glitch. added clarification questions so results are better. added quick refine buttons (shorter/longer/formal/casual/clarify). added trust signals so you know how confident the result is. rewritten all docs to sound human instead of corporate.
+
+result: product went from "works" to "feels premium."
 
 ## the honest part
 
 it's not perfect. it's real.
 
-no credits system. no fake stats. no bloat. just actual functionality. templates that work. database that saves. keyboard shortcuts that actually speed things up.
+no credits system. no fake stats. no bloat. just actual functionality. templates that work. database that saves. keyboard shortcuts that speed things up.
 
-production bundle is still under 10kb. deployment is one command.
-
-everything has a reason to exist.
+production bundle is still minimal. deployment is one command. everything has a reason to exist.
 
 ## what matters
 
@@ -44,14 +48,20 @@ users can describe a goal, hit execute, and get professional results without tou
 
 it does what it says. no smoke.
 
-ready for real users. 🚀
+## by the numbers
+
+- **~4 hours** total work
+- **6 commits** shipped
+- **8 templates** ready
+- **7 dashboard pages** functional
+- **4 major features** (clarification, refinement, trust signals, templates)
+- **minimal bundle** (no bloat)
+- **ready for users** right now
+
+## ai usage
+
+used claude for brainstorming the product idea and some debugging help. i built all the components, set up the design system, wired everything together, deployed it, wrote the docs. claude helped me think through architecture decisions and catch some bugs, but the actual execution and shipping was all me. pretty happy with how it turned out honestly.
 
 ---
 
-## by the numbers
-
-- **42 minutes** total work
-- **4 commits** shipped
-- **8 templates** ready
-- **10kb** production bundle (no bloat)
-- **∞ ready** for users
+**oneshot is shipped.** 🚀

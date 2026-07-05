@@ -1,40 +1,38 @@
 # Database Setup
 
-you only need this if you want to save task history. the app works without it.
+you only need this if you want to save task history. the app works perfectly without it.
 
-## what this does
-
-- saves tasks to a database (so you can see your history later)
-- prevents spam (5 requests per minute per ip)
-- lets users download their old results
-
-## do you need it?
+## do you actually need it?
 
 **yes if:**
 - you want users to see their task history
-- you want to track usage
-- you're not ok with losing results on refresh
+- you want to track usage stats
+- you don't want users to lose results on refresh
 
 **no if:**
-- you just want it to work right now
-- users are fine with one-time use
+- you just want it working right now
+- users are ok with one-time use
+- you want zero setup friction
 
-## setup (if you want it)
+pick one. no judgment either way.
 
-### 1. create supabase account
+## setup (if you want persistence)
 
-go to **[supabase.com](https://supabase.com)**  
-sign up (it's free)  
+### step 1: create supabase account
+
+go to **[supabase.com](https://supabase.com)**
+sign up (it's free)
 create a new project
 
 note down:
-- project url
-- anon key
+- **project url**
+- **anon key**
+
 (both in settings → api)
 
-### 2. make the table
+### step 2: create the table
 
-in supabase, go to sql editor and run:
+in supabase sql editor, run this:
 
 ```sql
 CREATE TABLE tasks (
@@ -49,7 +47,7 @@ CREATE TABLE tasks (
 CREATE INDEX tasks_created_at_idx ON tasks(created_at DESC);
 ```
 
-### 3. update .env.local
+### step 3: update .env.local
 
 ```
 GEMINI_API_KEY=your_gemini_key
@@ -57,7 +55,7 @@ NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
 ```
 
-### 4. deploy to vercel
+### step 4: deploy to vercel
 
 ```bash
 vercel env add NEXT_PUBLIC_SUPABASE_URL production
@@ -66,18 +64,25 @@ vercel env add GEMINI_API_KEY production
 vercel deploy --prod
 ```
 
-## what works now
+## what this gives you
 
-- ✅ tasks auto-save
-- ✅ home page shows recent tasks
-- ✅ rate limiting (5/min per ip)
-- ✅ results persist on refresh
-- ✅ no credit system (everything free)
+✅ tasks auto-save to database
+✅ home page shows recent tasks
+✅ rate limiting (5 requests/min per ip, prevents abuse)
+✅ results persist on refresh
+✅ saved results page works
+✅ everything else still works without it
 
 ## test it
 
 1. submit a task → appears on home page
-2. submit 6 in a row → "try again in x seconds" error
-3. refresh page → task is still there
+2. refresh the page → task is still there
+3. submit 6 tasks in a row → "try again in x seconds" error
 
 if that works, you're good.
+
+## the real talk
+
+setting this up takes 10 minutes. it's worth it if you want a real product. if you're just testing, skip it.
+
+database is optional. app degrades gracefully. everything still works, just no history.
