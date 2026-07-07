@@ -2,8 +2,6 @@
 
 describe what you need. get professional results. no tweaking. no pain.
 
-![oneshot screenshot](screenshot.png)
-
 ## **[try it live →](https://oneshot-chi-nine.vercel.app)**
 
 ## why i built this
