@@ -2,8 +2,7 @@
 
 describe what you need. get professional results. no tweaking. no pain.
 
-<!-- replace this with an actual screenshot or gif of the app -->
-![oneshot screenshot](https://oneshot-chi-nine.vercel.app/og-image.png)
+![oneshot screenshot](screenshot.png)
 
 ## **[try it live →](https://oneshot-chi-nine.vercel.app)**
 
