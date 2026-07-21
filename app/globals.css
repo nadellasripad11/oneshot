@@ -27,6 +27,19 @@ h1 {
   color: #ffffff;
 }
 
+@media (max-width: 768px) {
+  h1 {
+    font-size: 32px;
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 24px;
+  }
+}
+
 h2 {
   font-size: 40px;
   font-weight: 700;
@@ -35,10 +48,34 @@ h2 {
   color: #ffffff;
 }
 
+@media (max-width: 768px) {
+  h2 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  h2 {
+    font-size: 20px;
+  }
+}
+
 h3 {
   font-size: 28px;
   font-weight: 600;
   color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  h3 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  h3 {
+    font-size: 18px;
+  }
 }
 
 h4 {
@@ -47,11 +84,23 @@ h4 {
   color: #ffffff;
 }
 
+@media (max-width: 768px) {
+  h4 {
+    font-size: 16px;
+  }
+}
+
 p {
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.65);
+}
+
+@media (max-width: 480px) {
+  p {
+    font-size: 14px;
+  }
 }
 
 /* Scrollbar */

@@ -64,6 +64,26 @@ export default function ResultsPage() {
     document.body.removeChild(element);
   };
 
+  const deleteResult = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this result?')) return;
+
+    try {
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+      if (!supabaseUrl || !supabaseAnonKey) return;
+
+      const supabase = createClient(supabaseUrl, supabaseAnonKey);
+      const { error } = await supabase.from('tasks').delete().eq('id', id);
+
+      if (error) throw error;
+      setResults(results.filter((r) => r.id !== id));
+    } catch (error) {
+      console.error('Failed to delete result:', error);
+      alert('Failed to delete result');
+    }
+  };
+
   return (
     <div style={{ padding: '24px 32px', maxWidth: '1400px', margin: '0 auto', background: '#000' }}>
       {/* Header */}
@@ -187,6 +207,7 @@ export default function ResultsPage() {
                   Download
                 </button>
                 <button
+                  onClick={() => deleteResult(result.id)}
                   style={{
                     display: 'flex',
                     alignItems: 'center',

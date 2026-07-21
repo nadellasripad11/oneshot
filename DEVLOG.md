@@ -34,6 +34,18 @@ redesigned the entire dashboard to match a premium aesthetic (black/white/glassm
 
 result: product went from "works" to "feels premium."
 
+## session 7: readme rework + polish (1 hr)
+
+got reviewer feedback from stardance — readme looked too AI-generated. fair. went through the stardance guide on writing a great readme and rewrote the whole thing from scratch.
+
+- gutted the old readme. cut it in half. removed the corporate FAQ, the exhaustive feature list, the tech stack bullet points nobody reads.
+- rewrote it in first person. why i built it, what it does, how to run it. that's it.
+- added a "how it works" section that actually explains the architecture and build process instead of just listing libraries.
+- added app screenshot to the top so people see the product before they read anything.
+- trimmed features down to 6 clean bullets instead of 8 verbose paragraphs.
+
+lesson learned: a readme that sounds like you wrote it at 2am is better than one that sounds like a marketing team approved it. reviewers can tell the difference.
+
 ## the honest part
 
 it's not perfect. it's real.
@@ -50,8 +62,8 @@ it does what it says. no smoke.
 
 ## by the numbers
 
-- **~4 hours** total work
-- **6 commits** shipped
+- **~5 hours** total work
+- **42 commits** shipped
 - **8 templates** ready
 - **7 dashboard pages** functional
 - **4 major features** (clarification, refinement, trust signals, templates)

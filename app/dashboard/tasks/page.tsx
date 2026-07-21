@@ -66,6 +66,26 @@ export default function TasksPage() {
     document.body.removeChild(element);
   };
 
+  const deleteTask = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this task?')) return;
+
+    try {
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+      if (!supabaseUrl || !supabaseAnonKey) return;
+
+      const supabase = createClient(supabaseUrl, supabaseAnonKey);
+      const { error } = await supabase.from('tasks').delete().eq('id', id);
+
+      if (error) throw error;
+      setTasks(tasks.filter((t) => t.id !== id));
+    } catch (error) {
+      console.error('Failed to delete task:', error);
+      alert('Failed to delete task');
+    }
+  };
+
   return (
     <div style={{ padding: '24px 32px', maxWidth: '1400px', margin: '0 auto', background: '#000' }}>
       {/* Header */}
@@ -194,6 +214,7 @@ export default function TasksPage() {
                           <Download style={{ width: '16px', height: '16px' }} />
                         </button>
                         <button
+                          onClick={() => deleteTask(task.id)}
                           style={{
                             background: 'none',
                             border: 'none',
