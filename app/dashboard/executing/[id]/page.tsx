@@ -269,6 +269,11 @@ export default function ExecutingPage() {
   const handleSave = async () => {
     if (!taskResult) return;
 
+    if (!supabase) {
+      alert('Save feature is not configured. Please set up Supabase to enable saving results.');
+      return;
+    }
+
     setIsSaving(true);
     try {
       const { error } = await supabase.from('tasks').insert([
