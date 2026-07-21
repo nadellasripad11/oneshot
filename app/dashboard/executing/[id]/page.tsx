@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { CheckCircle, Clock, Loader, Download, Share2, Copy, Save, ArrowLeft, Maximize2 } from 'lucide-react';
 import ResultModal from '@/components/ResultModal';
+import { supabase } from '@/lib/supabase';
 
 interface ExecutionStep {
   id: string;
@@ -82,6 +83,9 @@ export default function ExecutingPage() {
   const [progress, setProgress] = useState(28);
   const [isRefining, setIsRefining] = useState(false);
   const [originalResult, setOriginalResult] = useState<string | null>(null);
+  const [shared, setShared] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     const stored = sessionStorage.getItem('taskResult');
@@ -231,6 +235,61 @@ export default function ExecutingPage() {
       alert('Failed to refine result. Please try again.');
     } finally {
       setIsRefining(false);
+    }
+  };
+
+  const handleShare = async () => {
+    if (!taskResult) return;
+
+    const shareText = `${taskResult.goal}\n\n${taskResult.result}`;
+    const shareData = {
+      title: taskResult.goal,
+      text: shareText,
+      url: window.location.href,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        setShared(true);
+        setTimeout(() => setShared(false), 2000);
+      } else {
+        await navigator.clipboard.writeText(shareText);
+        alert('Result copied to clipboard!');
+        setShared(true);
+        setTimeout(() => setShared(false), 2000);
+      }
+    } catch (error) {
+      if ((error as Error).name !== 'AbortError') {
+        console.error('Share error:', error);
+      }
+    }
+  };
+
+  const handleSave = async () => {
+    if (!taskResult) return;
+
+    setIsSaving(true);
+    try {
+      const { error } = await supabase.from('tasks').insert([
+        {
+          goal: taskResult.goal,
+          category: taskResult.category || 'general',
+          result: taskResult.result,
+        },
+      ]);
+
+      if (error) {
+        throw error;
+      }
+
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2000);
+    } catch (error) {
+      console.error('Save error:', error);
+      alert('Failed to save result. Please try again.');
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -663,42 +722,46 @@ export default function ExecutingPage() {
               {copied ? '✓ Copied!' : 'Copy'}
             </button>
             <button
+              onClick={handleShare}
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
                 padding: '12px 20px',
-                background: 'rgba(255,255,255,0.1)',
-                border: '1px solid rgba(255,255,255,0.2)',
+                background: shared ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255,255,255,0.1)',
+                border: `1px solid ${shared ? 'rgba(16, 185, 129, 0.5)' : 'rgba(255,255,255,0.2)'}`,
                 borderRadius: '8px',
-                color: '#ffffff',
+                color: shared ? '#10b981' : '#ffffff',
                 fontWeight: 600,
                 cursor: 'pointer',
                 fontSize: '14px',
               }}
             >
               <Share2 style={{ width: '18px', height: '18px' }} />
-              Share
+              {shared ? '✓ Shared!' : 'Share'}
             </button>
             <button
+              onClick={handleSave}
+              disabled={isSaving}
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
                 padding: '12px 20px',
-                background: 'rgba(255,255,255,0.1)',
-                border: '1px solid rgba(255,255,255,0.2)',
+                background: saved ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255,255,255,0.1)',
+                border: `1px solid ${saved ? 'rgba(16, 185, 129, 0.5)' : 'rgba(255,255,255,0.2)'}`,
                 borderRadius: '8px',
-                color: '#ffffff',
+                color: saved ? '#10b981' : '#ffffff',
                 fontWeight: 600,
-                cursor: 'pointer',
+                cursor: isSaving ? 'not-allowed' : 'pointer',
                 fontSize: '14px',
+                opacity: isSaving ? 0.5 : 1,
               }}
             >
               <Save style={{ width: '18px', height: '18px' }} />
-              Save
+              {isSaving ? 'Saving...' : saved ? '✓ Saved!' : 'Save'}
             </button>
           </div>
 
