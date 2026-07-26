@@ -1,5 +1,17 @@
 {
-  "name": "oneshot",
+  "name": "sripad-nadella-portfolio",
+  "title": "Sripad Nadella • High School Founder & Builder",
+  "description": "Building products that solve real problems. From AI-powered tools to hospitality platforms, I turn ideas into products people actually use.",
+  "author": {
+    "name": "Sripad Nadella",
+    "email": "nadellasripad11@gmail.com",
+    "url": "https://www.github.com/nadellasripad11"
+  },
+  "keywords": [
+    "Founder",
+    "Builder",
+    "Developer"
+  ],
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,20 +21,28 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.110.0",
-    "@supabase/supabase-js": "^2.45.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "autoprefixer": "^10.4.0",
-    "lucide-react": "^0.451.0",
-    "next": "^15.0.0",
-    "postcss": "^8.4.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "tailwindcss": "^3.4.0",
-    "typescript": "^5.0.0"
+    "@studio-freight/lenis": "^1.0.29",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.0.0",
+    "framer-motion": "^10.16.16",
+    "gsap": "^3.12.4",
+    "lucide-react": "^0.298.0",
+    "next": "14.0.4",
+    "react": "^18",
+    "react-dom": "^18",
+    "react-wrap-balancer": "^1.1.0",
+    "styled-components": "^6.1.1",
+    "tailwind-merge": "^2.1.0"
   },
   "devDependencies": {
-    "@types/node": "20.17.6"
+    "autoprefixer": "^10.0.1",
+    "cssnano": "^6.0.2",
+    "eslint": "^8",
+    "eslint-config-next": "14.0.4",
+    "postcss": "^8",
+    "postcss-import": "^15.1.0",
+    "postcss-preset-env": "^9.3.0",
+    "tailwindcss": "^3.3.0",
+    "tailwindcss-animate": "^1.0.7"
   }
 }
