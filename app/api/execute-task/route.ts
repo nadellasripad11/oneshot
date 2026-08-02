@@ -62,32 +62,18 @@ export async function POST(request: NextRequest) {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-    // Create a prompt that guides Gemini to produce the right output
-    let prompt = `TASK: ${goal}
+    let prompt = `task: ${goal}`;
+    if (category) prompt += `\ncategory: ${category}`;
 
-${
-  category
-    ? `Category: ${category}`
-    : ''
-}`;
-
-    // Add clarifications if provided
     if (clarifications && clarifications.length > 0) {
-      prompt += `\n\nContext provided by user:\n`;
-      clarifications.forEach((c: { question: string; answer: string }) => {
-        if (c.answer.trim()) {
-          prompt += `• ${c.question}: ${c.answer}\n`;
-        }
-      });
+      const context = clarifications
+        .filter((c: { question: string; answer: string }) => c.answer.trim())
+        .map((c: { question: string; answer: string }) => `- ${c.question}: ${c.answer}`)
+        .join('\n');
+      if (context) prompt += `\n\ncontext:\n${context}`;
     }
 
-    prompt += `\n\nIMPORTANT INSTRUCTIONS:
-1. Answer ONLY what was explicitly asked - nothing more
-2. Do NOT add examples, elaboration, or background info unless specifically requested
-3. Use bullet points or structured format to keep response tight
-4. Be concise and direct
-5. Skip theoretical explanations, use practical points only
-6. No fluff, no extras - just the answer`;
+    prompt += `\n\nanswer only what was asked. use bullets. no fluff, no examples, no background.`;
 
 
     const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
